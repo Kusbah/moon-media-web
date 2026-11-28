@@ -332,7 +332,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                     </a>
 
                     <a
-                      href={BRAND.instagramUrl}
+                      href={selectedItem.reelUrl}
                       target="_blank"
                       rel="noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-zinc-200 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
