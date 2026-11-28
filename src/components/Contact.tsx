@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react'
-import { MapPin, Phone, Send, CheckCircle2 } from 'lucide-react'
+import { useState, useRef, useEffect, type FormEvent } from 'react'
+import { MapPin, Phone, Send, CheckCircle2, ChevronDown, Check } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { BRAND, CONTENT, type Lang } from '../data/content'
 
@@ -10,16 +10,37 @@ interface ContactProps {
 export function Contact({ lang }: ContactProps) {
   const t = CONTENT[lang].contact
   const [name, setName] = useState('')
-  const [service, setService] = useState<string>(t.form.servicesList[0])
+  const [serviceIndex, setServiceIndex] = useState(0)
+  const [dropdownOpen, setDropdownOpen] = useState(false)
   const [details, setDetails] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  const selectedService = t.form.servicesList[serviceIndex] ?? t.form.servicesList[0]
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false)
+      }
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDropdownOpen(false)
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
     const message =
       lang === 'ar'
-        ? `مرحباً شركة مون ميديا،\nالاسم: ${name || 'عميل جديد'}\nالخدمة: ${service}\nالتفاصيل: ${details || 'أرغب بالتواصل لمعرفة التفاصيل.'}`
-        : `Hello Moon Media,\nName: ${name || 'New Client'}\nService: ${service}\nDetails: ${details || 'I would like to discuss a project.'}`
+        ? `مرحباً شركة مون ميديا،\nالاسم: ${name || 'عميل جديد'}\nالخدمة: ${selectedService}\nالتفاصيل: ${details || 'أرغب بالتواصل لمعرفة التفاصيل.'}`
+        : `Hello Moon Media,\nName: ${name || 'New Client'}\nService: ${selectedService}\nDetails: ${details || 'I would like to discuss a project.'}`
 
     window.open(
       `${BRAND.whatsappUrl}?text=${encodeURIComponent(message)}`,
@@ -114,21 +135,60 @@ export function Contact({ lang }: ContactProps) {
                   />
                 </div>
 
-                <div>
+                <div ref={dropdownRef} className="relative">
                   <label className="block text-xs font-semibold text-zinc-300 mb-2">
                     {t.form.service}
                   </label>
-                  <select
-                    value={service}
-                    onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 py-3.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => setDropdownOpen((open) => !open)}
+                    aria-haspopup="listbox"
+                    aria-expanded={dropdownOpen}
+                    className={`w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-[#09090B] border text-sm text-white select-none cursor-pointer transition-all ${
+                      dropdownOpen
+                        ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/20'
+                        : 'border-white/10 hover:border-white/25'
+                    }`}
                   >
-                    {t.form.servicesList.map((s) => (
-                      <option key={s} value={s} className="bg-[#111114]">
-                        {s}
-                      </option>
-                    ))}
-                  </select>
+                    <span className="truncate">{selectedService}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
+                        dropdownOpen ? 'rotate-180 text-[#FF6B00]' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {dropdownOpen && (
+                    <ul
+                      role="listbox"
+                      className="absolute z-30 mt-2 w-full rounded-2xl bg-[#141418] border border-white/15 p-1.5 shadow-2xl shadow-black/70 backdrop-blur-xl"
+                    >
+                      {t.form.servicesList.map((item, idx) => {
+                        const isSelected = idx === serviceIndex
+                        return (
+                          <li key={item} role="option" aria-selected={isSelected}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setServiceIndex(idx)
+                                setDropdownOpen(false)
+                              }}
+                              className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm text-start select-none cursor-pointer transition-colors ${
+                                isSelected
+                                  ? 'bg-[#FF6B00]/15 text-[#FF8A33] font-semibold'
+                                  : 'text-zinc-200 hover:bg-white/5 hover:text-white'
+                              }`}
+                            >
+                              <span className="truncate">{item}</span>
+                              {isSelected && (
+                                <Check className="w-4 h-4 text-[#FF6B00] shrink-0" />
+                              )}
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
                 </div>
               </div>
 
