@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web
-          image: moon-media-web:v2
+          image: moon-media-web:v3
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

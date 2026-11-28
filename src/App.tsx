@@ -10,7 +10,7 @@ import { Footer } from './components/Footer'
 import type { Lang } from './data/content'
 
 export function App() {
-  const [lang, setLang] = useState<Lang>('en')
+  const [lang, setLang] = useState<Lang>('ar')
 
   useEffect(() => {
     document.documentElement.lang = lang
