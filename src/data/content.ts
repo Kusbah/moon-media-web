@@ -9,6 +9,22 @@ export const BRAND = {
   whatsappUrl: 'https://wa.me/972594666880',
 }
 
+export interface PortfolioItem {
+  id: string
+  category: 'commercial' | 'studio' | 'events'
+  client: string
+  title: string
+  description: string
+  tag: string
+  image: string
+  specs: string
+  deliverables: string[]
+  gallery: {
+    image: string
+    caption: string
+  }[]
+}
+
 export const CONTENT = {
   en: {
     brandName: 'Moon Media',
@@ -90,8 +106,16 @@ export const CONTENT = {
       eyebrow: 'Selected Work',
       title: 'Content Crafted to Command Attention',
       subtitle:
-        'A glimpse into our commercial shoots, educational studio productions, local brand campaigns, and creative training programs.',
+        'Click any project to preview sample frames, production details, and deliverables from our commercial, studio, and event work.',
       viewAll: 'View All on Instagram',
+      viewSample: 'View Work Sample',
+      modal: {
+        deliverablesLabel: 'Deliverables & Scope',
+        specsLabel: 'Production Specs',
+        watchInstagram: 'Watch Full Reel on Instagram',
+        bookSimilar: 'Request Similar Project',
+        sampleFrames: 'Sample Frames',
+      },
       categories: [
         { id: 'all', label: 'All Work' },
         { id: 'commercial', label: 'Commercial' },
@@ -105,9 +129,25 @@ export const CONTENT = {
           client: 'Piko Cafe',
           title: 'Commercial Beverage & Lifestyle Reel',
           description:
-            'Warm editorial cinematography and fast-cut commercial visuals showcasing specialty drinks and cafe ambiance.',
+            'Warm editorial cinematography and fast-cut commercial visuals showcasing specialty drinks and cafe ambiance — built to stop the scroll and drive foot traffic.',
           tag: 'Commercial Reel',
           image: '/images/portfolio-commercial.jpg',
+          specs: '4K 60fps • 9:16 Reels + 4:5 Stills • Macro Lighting',
+          deliverables: ['Commercial Reel', 'Macro Beverage Photography', 'Color Grading', 'Sound Design'],
+          gallery: [
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'Signature iced espresso hero shot with warm studio edge lighting',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'Behind-the-scenes cinema rig & tungsten rim light setup',
+            },
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'Branded table-top & packaging detail composition',
+            },
+          ],
         },
         {
           id: 'nerd-platform',
@@ -115,9 +155,25 @@ export const CONTENT = {
           client: 'Nerd Educational Platform',
           title: 'Dark-Studio Educational Content Series',
           description:
-            'End-to-end studio filming, dramatic lighting, directing, and bold kinetic Arabic typography for high-retention reels.',
+            'End-to-end studio filming, dramatic lighting, directing, and bold kinetic Arabic typography for high-retention educational reels and course launches.',
           tag: 'Studio Production',
           image: '/images/hero-studio.jpg',
+          specs: '4K Cinema Log • Multi-Light Dark Studio • Crisp Lavalier Audio',
+          deliverables: ['Studio Filming', 'Lighting & Directing', 'Kinetic Typography', 'Multi-Reel Series'],
+          gallery: [
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'Dark obsidian studio set with dramatic orange key/rim lighting',
+            },
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'Course guide & print stationery visual styling',
+            },
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'High-contrast moody color grade reference',
+            },
+          ],
         },
         {
           id: 'brand-print',
@@ -125,9 +181,25 @@ export const CONTENT = {
           client: 'Moon Brand & Print Studio',
           title: 'Brand Identity, Packaging & Stationery',
           description:
-            'Matte-black luxury print collateral, packaging systems, and cohesive social media visual kits.',
+            'Matte-black luxury print collateral, packaging systems, and cohesive social media visual kits engineered to elevate local and regional brands.',
           tag: 'Design & Print',
           image: '/images/portfolio-academy.jpg',
+          specs: 'CMYK Print-Ready • Vector Brand Book • Social Kit',
+          deliverables: ['Visual Identity', 'Packaging Design', 'Print Stationery', 'Social Media Templates'],
+          gallery: [
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'Matte-black packaging & stationery suite with signature orange accents',
+            },
+            {
+              image: '/images/portfolio-fashion.jpg',
+              caption: 'Brand lookbook & editorial product presentation',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'Studio art direction for launch campaign',
+            },
+          ],
         },
         {
           id: 'tawseel-khalil',
@@ -135,9 +207,25 @@ export const CONTENT = {
           client: 'Tawseel Al-Khalil',
           title: 'Local Business & Delivery Promo Campaign',
           description:
-            'Energetic storefront and delivery promotional reels crafted to drive real local engagement across Hebron.',
+            'Energetic storefront and delivery promotional reels crafted to highlight speed, reliability, and real local engagement across Hebron.',
           tag: 'Campaign',
-          image: '/images/portfolio-commercial.jpg',
+          image: '/images/portfolio-delivery.jpg',
+          specs: '4K Vertical Reels • Fast-Cut Edit • Local Ad Campaign',
+          deliverables: ['Promo Reels', 'Script & Hooks', 'Storefront Coverage', 'Paid Ad Cuts'],
+          gallery: [
+            {
+              image: '/images/portfolio-delivery.jpg',
+              caption: 'Evening urban commercial shoot with warm city bokeh',
+            },
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'Partner cafe & merchant highlight sequence',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'Studio voiceover & dynamic lighting setup',
+            },
+          ],
         },
         {
           id: 'luxury-lifestyle',
@@ -145,9 +233,25 @@ export const CONTENT = {
           client: 'Fashion & Interiors',
           title: 'Home Interiors, Footwear & Menswear Shoots',
           description:
-            'Clean natural-light product cinematography for luxury bedding, footwear, and bespoke business attire.',
+            'Clean editorial product cinematography for luxury bedding, footwear, and bespoke business attire — tailored for e-commerce and Instagram catalogs.',
           tag: 'Product & Fashion',
-          image: '/images/portfolio-academy.jpg',
+          image: '/images/portfolio-fashion.jpg',
+          specs: 'Full-Frame Stills + 4K Reels • Editorial Retouching',
+          deliverables: ['Product Photography', 'Fashion Reels', 'Studio Styling', 'Catalog Retouching'],
+          gallery: [
+            {
+              image: '/images/portfolio-fashion.jpg',
+              caption: 'Minimalist footwear & tailored menswear studio frame',
+            },
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'Luxury accessory & packaging flatlay composition',
+            },
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'Warm editorial lighting study',
+            },
+          ],
         },
         {
           id: 'weddings',
@@ -155,11 +259,27 @@ export const CONTENT = {
           client: 'Weddings & Celebrations',
           title: 'Cinematic Wedding Films & Photography',
           description:
-            'Story-driven wedding coverage blending timeless black-and-white moments with cinematic color grading.',
+            'Story-driven wedding coverage blending timeless black-and-white moments with cinematic color grading, drone accents, and emotional soundtracks.',
           tag: 'Weddings',
-          image: '/images/hero-studio.jpg',
+          image: '/images/portfolio-wedding.jpg',
+          specs: 'Full-Day Coverage • Highlight Film + Full Edit • Photo Album',
+          deliverables: ['Cinematic Highlight Film', 'Editorial Portraits', 'Event Coverage', 'Luxury Print Album'],
+          gallery: [
+            {
+              image: '/images/portfolio-wedding.jpg',
+              caption: 'Golden-hour cinematic portrait with warm film tones',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'Cinema camera & stabilizer production setup',
+            },
+            {
+              image: '/images/portfolio-fashion.jpg',
+              caption: 'Groom attire & detail editorial framing',
+            },
+          ],
         },
-      ],
+      ] as PortfolioItem[],
     },
     academy: {
       eyebrow: 'Moon Academy',
@@ -324,8 +444,16 @@ export const CONTENT = {
       eyebrow: 'مختارات من أعمالنا',
       title: 'محتوى بصري يلفت الأنظار ويحقق النتائج',
       subtitle:
-        'نماذج من أعمالنا في التصوير التجاري، إنتاج المحتوى التعليمي، الحملات المحلية، والتصميم الإبداعي.',
+        'اضغط على أي عمل لمشاهدة لقطات ونماذج من الإنتاج، تفاصيل التنفيذ، ومخرجات المشروع.',
       viewAll: 'شاهد كل الأعمال على إنستغرام',
+      viewSample: 'شاهد نموذج العمل',
+      modal: {
+        deliverablesLabel: 'مخرجات ونطاق العمل',
+        specsLabel: 'مواصفات الإنتاج',
+        watchInstagram: 'شاهد الفيديو الكامل على إنستغرام',
+        bookSimilar: 'اطلب عملاً مشابهاً',
+        sampleFrames: 'لقطات من العمل',
+      },
       categories: [
         { id: 'all', label: 'الكل' },
         { id: 'commercial', label: 'تجاري وإعلاني' },
@@ -339,9 +467,25 @@ export const CONTENT = {
           client: 'بيكو كافيه',
           title: 'إعلان تجاري وريلز للمشروبات والأجواء',
           description:
-            'تصوير سينمائي دافئ وإخراج سريع الإيقاع لإبراز جودة المشروبات وتجربة الكافيه بأسلوب عصري.',
+            'تصوير سينمائي دافئ وإخراج سريع الإيقاع لإبراز جودة المشروبات وتجربة الكافيه بأسلوب عصري يجذب العملاء.',
           tag: 'ريلز تجارية',
           image: '/images/portfolio-commercial.jpg',
+          specs: '4K 60fps • ريلز طولية 9:16 + صور إعلانية • إضاءة ماكرو',
+          deliverables: ['ريلز تجارية', 'تصوير ماكرو للمشروبات', 'تلوين سينمائي', 'هندسة صوتية'],
+          gallery: [
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'لقطة رئيسية للمشروبات الباردة بإضاءة استوديو دافئة',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'كواليس تجهيز الكاميرا السينمائية والإضاءة الخلفية',
+            },
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'تنسيق التفاصيل والهوية البصرية للمنتجات',
+            },
+          ],
         },
         {
           id: 'nerd-platform',
@@ -349,9 +493,25 @@ export const CONTENT = {
           client: 'منصة نيرد التعليمية',
           title: 'سلسلة محتوى تعليمي داخل الاستوديو',
           description:
-            'تصوير، إضاءة استوديو داكنة، إخراج، ومونتاج احترافي بعناوين جذابة لتحقيق أعلى تفاعل ومشاهدة.',
+            'تصوير، إضاءة استوديو داكنة، إخراج، ومونتاج احترافي بعناوين جذابة لتحقيق أعلى تفاعل ومشاهدة للمحتوى التعليمي.',
           tag: 'إنتاج استوديو',
           image: '/images/hero-studio.jpg',
+          specs: 'تصوير 4K سينمائي • إضاءة استوديو داكنة • صوت نقي',
+          deliverables: ['تصوير استوديو', 'إضاءة وإخراج', 'مونتاج وعناوين حركية', 'سلسلة ريلز'],
+          gallery: [
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'تجهيز الاستوديو الداكن مع إضاءة برتقالية مميزة',
+            },
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'تصوير وإبراز المطبوعات والدوسيات التعليمية',
+            },
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'معالجة لونية سينمائية عالية التباين',
+            },
+          ],
         },
         {
           id: 'brand-print',
@@ -359,9 +519,25 @@ export const CONTENT = {
           client: 'تصاميم ومطبوعات مون ميديا',
           title: 'هوية بصرية، تغليف ومطبوعات فاخرة',
           description:
-            'تصاميم مطبوعات وتغليف بهوية متناسقة وحضور احترافي يعكس تميز الشركات والمتاجر.',
+            'تصاميم مطبوعات وتغليف بهوية متناسقة وحضور احترافي يعكس تميز الشركات والمتاجر على أرض الواقع والمنصات الرقمية.',
           tag: 'تصاميم ومطبوعات',
           image: '/images/portfolio-academy.jpg',
+          specs: 'ملفات جاهزة للطباعة CMYK • دليل هوية • قوالب سوشال ميديا',
+          deliverables: ['هوية بصرية', 'تصميم تغليف', 'مطبوعات مكتبية', 'قوالب سوشال ميديا'],
+          gallery: [
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'مطبوعات وتغليف أسود مطفي بلمسات برتقالية فاخرة',
+            },
+            {
+              image: '/images/portfolio-fashion.jpg',
+              caption: 'عرض المنتجات بأسلوب تحريري متناسق مع الهوية',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'إخراج بصري لحملة إطلاق العلامة التجارية',
+            },
+          ],
         },
         {
           id: 'tawseel-khalil',
@@ -369,9 +545,25 @@ export const CONTENT = {
           client: 'توصيل الخليل',
           title: 'حملة فيديوهات ترويجية للأعمال المحلية',
           description:
-            'إنتاج ريلز ترويجية حيوية للمحلات وخدمات التوصيل لتعزيز الوصول والمبيعات في الخليل.',
+            'إنتاج ريلز ترويجية حيوية للمحلات وخدمات التوصيل لتعزيز الوصول والمبيعات وزيادة التفاعل المحلي في الخليل.',
           tag: 'حملة إعلانية',
-          image: '/images/portfolio-commercial.jpg',
+          image: '/images/portfolio-delivery.jpg',
+          specs: 'ريلز 4K سريعة الإيقاع • سيناريو تسويقي • حملات ممولة',
+          deliverables: ['فيديوهات ترويجية', 'كتابة سيناريو وهوك', 'تغطية محلات', 'نسخ للإعلانات الممولة'],
+          gallery: [
+            {
+              image: '/images/portfolio-delivery.jpg',
+              caption: 'لقطة ترويجية مسائية بإضاءة مدينة دافئة',
+            },
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'تغطية المطاعم والكافيهات الشريكة في الحملة',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'تسجيل وإخراج الإعلانات بجودة استوديو',
+            },
+          ],
         },
         {
           id: 'luxury-lifestyle',
@@ -379,9 +571,25 @@ export const CONTENT = {
           client: 'أزياء ومفروشات',
           title: 'جلسات تصوير منتجات ومفروشات وأزياء',
           description:
-            'تصوير منتجات بإضاءة طبيعية وهوية بصرية ناعمة للمفروشات، الأحذية، والبدلات الرسمية.',
+            'تصوير منتجات بإضاءة ناعمة وتكوين راقٍ للمفروشات، الأحذية، والبدلات الرسمية — جاهز للمتاجر الإلكترونية وكتالوجات إنستغرام.',
           tag: 'تصوير منتجات',
-          image: '/images/portfolio-academy.jpg',
+          image: '/images/portfolio-fashion.jpg',
+          specs: 'صور عالية الدقة + ريلز 4K • معالجة وتعديل احترافي',
+          deliverables: ['تصوير منتجات', 'ريلز أزياء', 'تنسيق جلسة تصوير', 'تعديل ومعالجة صور'],
+          gallery: [
+            {
+              image: '/images/portfolio-fashion.jpg',
+              caption: 'لقطة استوديو فاخرة للأحذية والبدلات الرسمية',
+            },
+            {
+              image: '/images/portfolio-academy.jpg',
+              caption: 'تصوير التفاصيل والتغليف بأسلوب عصري',
+            },
+            {
+              image: '/images/portfolio-commercial.jpg',
+              caption: 'توزيع إضاءة دافئة لإبراز الخامات',
+            },
+          ],
         },
         {
           id: 'weddings',
@@ -389,11 +597,27 @@ export const CONTENT = {
           client: 'أعراس ومناسبات',
           title: 'تغطية سينمائية للأفراح والمناسبات',
           description:
-            'توثيق اللحظات الأجمل بتصوير فوتوغرافي وفيديو سينمائي يجمع بين الأناقة والعفوية.',
+            'توثيق اللحظات الأجمل بتصوير فوتوغرافي وفيديو سينمائي يجمع بين الأناقة والعفوية مع مونتاج موسيقي وألبومات فاخرة.',
           tag: 'أعراس',
-          image: '/images/hero-studio.jpg',
+          image: '/images/portfolio-wedding.jpg',
+          specs: 'تغطية يوم كامل • فيلم ملخص سينمائي + تصوير فوتوغرافي',
+          deliverables: ['فيلم عرس سينمائي', 'جلسات تصوير عرسان', 'تغطية الحفل', 'ألبوم مطبوع فاخر'],
+          gallery: [
+            {
+              image: '/images/portfolio-wedding.jpg',
+              caption: 'لقطة سينمائية دافئة بألوان فيلم راقية',
+            },
+            {
+              image: '/images/hero-studio.jpg',
+              caption: 'معدات التصوير السينمائي والمانع للاهتزاز',
+            },
+            {
+              image: '/images/portfolio-fashion.jpg',
+              caption: 'تصوير تفاصيل إطلالة العريس والأناقة',
+            },
+          ],
         },
-      ],
+      ] as PortfolioItem[],
     },
     academy: {
       eyebrow: 'أكاديمية مون ميديا',
