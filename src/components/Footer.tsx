@@ -1,4 +1,4 @@
-import { Phone, Globe } from 'lucide-react'
+import { Phone, Globe, MapPin } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { MoonLogo } from './MoonLogo'
 import { BRAND, CONTENT, type Lang } from '../data/content'
@@ -39,6 +39,15 @@ export function Footer({ lang }: FooterProps) {
             aria-label="WhatsApp"
           >
             <Phone className="w-4 h-4" />
+          </a>
+          <a
+            href={BRAND.mapsUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-300 hover:text-white border border-white/10 transition-colors"
+            aria-label="Google Maps Location"
+          >
+            <MapPin className="w-4 h-4" />
           </a>
           <a
             href={BRAND.websiteUrl}

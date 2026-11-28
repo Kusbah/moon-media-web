@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, type FormEvent } from 'react'
-import { MapPin, Phone, Send, CheckCircle2, ChevronDown, Check } from 'lucide-react'
+import { MapPin, Phone, Send, CheckCircle2, ChevronDown, Check, ArrowUpRight } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { BRAND, CONTENT, type Lang } from '../data/content'
 
@@ -67,17 +67,25 @@ export function Contact({ lang }: ContactProps) {
             </p>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#111114] border border-white/10">
-                <div className="w-11 h-11 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs text-zinc-400">{t.locationLabel}</div>
-                  <div className="text-sm sm:text-base font-semibold text-white">
-                    {t.locationValue}
+              <a
+                href={BRAND.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#111114] border border-white/10 hover:border-[#FF6B00]/50 transition-colors group"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs text-zinc-400">{t.locationLabel}</div>
+                    <div className="text-sm sm:text-base font-semibold text-white">
+                      {t.locationValue}
+                    </div>
                   </div>
                 </div>
-              </div>
+                <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-[#FF6B00] transition-colors shrink-0" />
+              </a>
 
               <a
                 href={BRAND.whatsappUrl}

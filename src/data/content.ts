@@ -7,6 +7,7 @@ export const BRAND = {
   phoneDisplay: '0594 666 880',
   phoneRaw: '0594666880',
   whatsappUrl: 'https://wa.me/972594666880',
+  mapsUrl: 'https://maps.app.goo.gl/sGpHAhxuK1nXfLe9A',
 }
 
 export interface PortfolioItem {
