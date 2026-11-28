@@ -42,9 +42,9 @@ export function Hero({ lang }: HeroProps) {
               </span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.06] mb-6">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.22] mb-6">
               {t.headlineTop}
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#FF8A33] to-amber-300 mt-1">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B00] via-[#FF8A33] to-amber-300 mt-1 pb-3">
                 {t.headlineAccent}
               </span>
             </h1>
