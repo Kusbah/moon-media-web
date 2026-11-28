@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Instagram } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import { InstagramIcon } from './Icons'
 import { BRAND, CONTENT, type Lang } from '../data/content'
 
 interface PortfolioProps {
@@ -38,7 +39,7 @@ export function Portfolio({ lang }: PortfolioProps) {
             rel="noreferrer"
             className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-3 rounded-full text-sm font-semibold text-white bg-white/5 hover:bg-[#FF6B00] border border-white/10 hover:border-[#FF6B00] transition-all"
           >
-            <Instagram className="w-4 h-4" />
+            <InstagramIcon className="w-4 h-4" />
             <span>{t.viewAll}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>

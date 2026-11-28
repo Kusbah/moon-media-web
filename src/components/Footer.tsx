@@ -1,4 +1,5 @@
-import { Instagram, Phone, Globe } from 'lucide-react'
+import { Phone, Globe } from 'lucide-react'
+import { InstagramIcon } from './Icons'
 import { MoonLogo } from './MoonLogo'
 import { BRAND, CONTENT, type Lang } from '../data/content'
 
@@ -28,7 +29,7 @@ export function Footer({ lang }: FooterProps) {
             className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-300 hover:text-white border border-white/10 transition-colors"
             aria-label="Instagram"
           >
-            <Instagram className="w-4 h-4" />
+            <InstagramIcon className="w-4 h-4" />
           </a>
           <a
             href={BRAND.whatsappUrl}

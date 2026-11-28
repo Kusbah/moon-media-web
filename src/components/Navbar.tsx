@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Menu, X, Globe, Instagram, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Globe, ArrowUpRight } from 'lucide-react'
+import { InstagramIcon } from './Icons'
 import { MoonLogo } from './MoonLogo'
 import { BRAND, CONTENT, type Lang } from '../data/content'
 
@@ -80,7 +81,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
             className="p-2 rounded-full text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
             aria-label="Moon Media Instagram"
           >
-            <Instagram className="w-4 h-4" />
+            <InstagramIcon className="w-4 h-4" />
           </a>
 
           <a
@@ -139,7 +140,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
                 className="p-3 rounded-xl text-zinc-200 bg-white/5 border border-white/10"
                 aria-label="Instagram"
               >
-                <Instagram className="w-5 h-5" />
+                <InstagramIcon className="w-5 h-5" />
               </a>
             </div>
           </div>

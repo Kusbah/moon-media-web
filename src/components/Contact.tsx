@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { MapPin, Phone, Instagram, Send, CheckCircle2 } from 'lucide-react'
+import { MapPin, Phone, Send, CheckCircle2 } from 'lucide-react'
+import { InstagramIcon } from './Icons'
 import { BRAND, CONTENT, type Lang } from '../data/content'
 
 interface ContactProps {
@@ -81,7 +82,7 @@ export function Contact({ lang }: ContactProps) {
                 className="flex items-center gap-4 p-4 rounded-2xl bg-[#111114] border border-white/10 hover:border-[#FF6B00]/50 transition-colors"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#FF6B00]/15 text-[#FF6B00] flex items-center justify-center shrink-0">
-                  <Instagram className="w-5 h-5" />
+                  <InstagramIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="text-xs text-zinc-400">{t.instagramLabel}</div>
