@@ -1,13 +1,16 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Play, Sparkles } from 'lucide-react'
-import { BRAND, CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface HeroProps {
   lang: Lang
 }
 
 export function Hero({ lang }: HeroProps) {
-  const t = CONTENT[lang].hero
+  const { siteData } = useContent()
+  const brand = siteData.brand
+  const t = siteData.content[lang].hero
 
   return (
     <section
@@ -88,13 +91,13 @@ export function Hero({ lang }: HeroProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/20 to-transparent" />
                 <a
-                  href={BRAND.instagramUrl}
+                  href={brand.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="absolute top-4 end-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-xs font-semibold text-white hover:border-[#FF6B00] transition-colors"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
-                  <span>{BRAND.handle}</span>
+                  <span>{brand.handle}</span>
                 </a>
               </div>
 
@@ -106,7 +109,7 @@ export function Hero({ lang }: HeroProps) {
                   <p className="text-sm text-zinc-300 font-medium">{t.reelMeta}</p>
                 </div>
                 <a
-                  href={BRAND.instagramUrl}
+                  href={brand.instagramUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="w-12 h-12 shrink-0 rounded-full bg-[#FF6B00] hover:bg-[#FF8A33] text-white flex items-center justify-center transition-transform group-hover:scale-105 shadow-lg shadow-[#FF6B00]/30"

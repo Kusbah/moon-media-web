@@ -1,14 +1,18 @@
-import { Phone, Globe, MapPin } from 'lucide-react'
+import { Phone, Globe, MapPin, ShieldCheck } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { MoonLogo } from './MoonLogo'
-import { BRAND, CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface FooterProps {
   lang: Lang
+  onOpenAdmin?: () => void
 }
 
-export function Footer({ lang }: FooterProps) {
-  const t = CONTENT[lang]
+export function Footer({ lang, onOpenAdmin }: FooterProps) {
+  const { siteData } = useContent()
+  const brand = siteData.brand
+  const t = siteData.content[lang]
 
   return (
     <footer className="border-t border-white/10 bg-[#070709] py-12">
@@ -23,7 +27,7 @@ export function Footer({ lang }: FooterProps) {
 
         <div className="flex items-center gap-3">
           <a
-            href={BRAND.instagramUrl}
+            href={brand.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-300 hover:text-white border border-white/10 transition-colors"
@@ -32,7 +36,7 @@ export function Footer({ lang }: FooterProps) {
             <InstagramIcon className="w-4 h-4" />
           </a>
           <a
-            href={BRAND.whatsappUrl}
+            href={brand.whatsappUrl}
             target="_blank"
             rel="noreferrer"
             className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-300 hover:text-white border border-white/10 transition-colors"
@@ -41,7 +45,7 @@ export function Footer({ lang }: FooterProps) {
             <Phone className="w-4 h-4" />
           </a>
           <a
-            href={BRAND.mapsUrl}
+            href={brand.mapsUrl}
             target="_blank"
             rel="noreferrer"
             className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-300 hover:text-white border border-white/10 transition-colors"
@@ -50,7 +54,7 @@ export function Footer({ lang }: FooterProps) {
             <MapPin className="w-4 h-4" />
           </a>
           <a
-            href={BRAND.websiteUrl}
+            href={brand.websiteUrl}
             target="_blank"
             rel="noreferrer"
             className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-300 hover:text-white border border-white/10 transition-colors"
@@ -58,6 +62,18 @@ export function Footer({ lang }: FooterProps) {
           >
             <Globe className="w-4 h-4" />
           </a>
+          {onOpenAdmin && (
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/5 hover:bg-[#FF6B00] text-zinc-400 hover:text-white border border-white/10 transition-colors text-xs font-medium cursor-pointer"
+              aria-label="Admin Panel"
+              title={lang === 'ar' ? 'لوحة التحكم' : 'Admin Panel'}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>{lang === 'ar' ? 'الإدارة' : 'Admin'}</span>
+            </button>
+          )}
         </div>
 
         <p className="text-xs text-zinc-500">

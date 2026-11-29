@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react'
 import { Menu, X, Globe, ArrowUpRight } from 'lucide-react'
 import { InstagramIcon } from './Icons'
 import { MoonLogo } from './MoonLogo'
-import { BRAND, CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface NavbarProps {
   lang: Lang
@@ -12,7 +13,9 @@ interface NavbarProps {
 export function Navbar({ lang, onToggleLang }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const t = CONTENT[lang]
+  const { siteData } = useContent()
+  const brand = siteData.brand
+  const t = siteData.content[lang]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -75,7 +78,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
           </button>
 
           <a
-            href={BRAND.instagramUrl}
+            href={brand.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="p-2 rounded-full text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
@@ -134,7 +137,7 @@ export function Navbar({ lang, onToggleLang }: NavbarProps) {
                 <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
-                href={BRAND.instagramUrl}
+                href={brand.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="p-3 rounded-xl text-zinc-200 bg-white/5 border border-white/10"

@@ -1,12 +1,14 @@
 import { motion } from 'framer-motion'
-import { CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface ProcessProps {
   lang: Lang
 }
 
 export function Process({ lang }: ProcessProps) {
-  const t = CONTENT[lang].process
+  const { siteData } = useContent()
+  const t = siteData.content[lang].process
 
   return (
     <section id="process" className="py-24 sm:py-32 bg-[#0D0D10] border-y border-white/5">
