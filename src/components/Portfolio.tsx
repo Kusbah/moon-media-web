@@ -11,20 +11,31 @@ import {
   Send,
 } from 'lucide-react'
 import { InstagramIcon } from './Icons'
-import { BRAND, CONTENT, type Lang, type PortfolioItem } from '../data/content'
+import { type Lang, type PortfolioItem } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface PortfolioProps {
   lang: Lang
 }
 
 export function Portfolio({ lang }: PortfolioProps) {
-  const t = CONTENT[lang].portfolio
+  const { siteData } = useContent()
+  const brand = siteData.brand
+  const t = siteData.content[lang].portfolio
   const [activeCategory, setActiveCategory] = useState<string>('all')
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [activeFrame, setActiveFrame] = useState(0)
 
   const selectedItem: PortfolioItem | null =
     selectedId ? t.items.find((i) => i.id === selectedId) ?? null : null
+
+  const activeGallery = selectedItem
+    ? selectedItem.gallery.length > 0
+      ? selectedItem.gallery
+      : [{ image: selectedItem.image, caption: selectedItem.title }]
+    : []
+
+  const safeFrameIndex = activeGallery.length > 0 ? activeFrame % activeGallery.length : 0
 
   const filtered =
     activeCategory === 'all'
@@ -47,10 +58,11 @@ export function Portfolio({ lang }: PortfolioProps) {
       if (e.key === 'Escape') {
         setSelectedId(null)
       } else if (e.key === 'ArrowRight') {
-        setActiveFrame((prev) => (prev + 1) % selectedItem.gallery.length)
+        setActiveFrame((prev) => (prev + 1) % Math.max(activeGallery.length, 1))
       } else if (e.key === 'ArrowLeft') {
         setActiveFrame(
-          (prev) => (prev - 1 + selectedItem.gallery.length) % selectedItem.gallery.length
+          (prev) =>
+            (prev - 1 + Math.max(activeGallery.length, 1)) % Math.max(activeGallery.length, 1)
         )
       }
     }
@@ -59,14 +71,14 @@ export function Portfolio({ lang }: PortfolioProps) {
       document.body.style.overflow = prevOverflow
       window.removeEventListener('keydown', handleKey)
     }
-  }, [selectedItem])
+  }, [selectedItem, activeGallery.length])
 
   const getWhatsAppSimilarUrl = (item: PortfolioItem) => {
     const msg =
       lang === 'ar'
         ? `مرحباً شركة مون ميديا، أعجبني نموذج العمل (${item.client} - ${item.title}) وأرغب بطلب عمل مشابه.`
         : `Hi Moon Media, I loved your work sample (${item.client} - ${item.title}) and would like to request a similar project.`
-    return `${BRAND.whatsappUrl}?text=${encodeURIComponent(msg)}`
+    return `${brand.whatsappUrl}?text=${encodeURIComponent(msg)}`
   }
 
   return (
@@ -86,7 +98,7 @@ export function Portfolio({ lang }: PortfolioProps) {
           </div>
 
           <a
-            href={BRAND.instagramUrl}
+            href={brand.instagramUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-3 rounded-full text-sm font-semibold text-white bg-white/5 hover:bg-[#FF6B00] border border-white/10 hover:border-[#FF6B00] transition-all"
@@ -203,9 +215,9 @@ export function Portfolio({ lang }: PortfolioProps) {
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <AnimatePresence mode="wait">
                       <motion.img
-                        key={selectedItem.gallery[activeFrame].image}
-                        src={selectedItem.gallery[activeFrame].image}
-                        alt={selectedItem.gallery[activeFrame].caption}
+                        key={`${activeGallery[safeFrameIndex].image}-${safeFrameIndex}`}
+                        src={activeGallery[safeFrameIndex].image}
+                        alt={activeGallery[safeFrameIndex].caption}
                         initial={{ opacity: 0.3, scale: 1.03 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0.3 }}
@@ -216,7 +228,7 @@ export function Portfolio({ lang }: PortfolioProps) {
 
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-10">
                       <p className="text-xs sm:text-sm text-zinc-200 font-medium">
-                        {selectedItem.gallery[activeFrame].caption}
+                        {activeGallery[safeFrameIndex].caption}
                       </p>
                     </div>
 
@@ -225,9 +237,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                       type="button"
                       onClick={() =>
                         setActiveFrame(
-                          (prev) =>
-                            (prev - 1 + selectedItem.gallery.length) %
-                            selectedItem.gallery.length
+                          (prev) => (prev - 1 + activeGallery.length) % activeGallery.length
                         )
                       }
                       aria-label="Previous frame"
@@ -238,7 +248,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                     <button
                       type="button"
                       onClick={() =>
-                        setActiveFrame((prev) => (prev + 1) % selectedItem.gallery.length)
+                        setActiveFrame((prev) => (prev + 1) % activeGallery.length)
                       }
                       aria-label="Next frame"
                       className="absolute end-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-[#FF6B00] text-white border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
@@ -250,16 +260,16 @@ export function Portfolio({ lang }: PortfolioProps) {
                   {/* Thumbnails */}
                   <div className="p-4 border-t border-white/10">
                     <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2.5">
-                      {t.modal.sampleFrames} ({activeFrame + 1}/{selectedItem.gallery.length})
+                      {t.modal.sampleFrames} ({safeFrameIndex + 1}/{activeGallery.length})
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
-                      {selectedItem.gallery.map((frame, idx) => (
+                      {activeGallery.map((frame, idx) => (
                         <button
-                          key={frame.caption}
+                          key={`${frame.caption}-${idx}`}
                           type="button"
                           onClick={() => setActiveFrame(idx)}
                           className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                            idx === activeFrame
+                            idx === safeFrameIndex
                               ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/30'
                               : 'border-white/10 opacity-60 hover:opacity-100'
                           }`}

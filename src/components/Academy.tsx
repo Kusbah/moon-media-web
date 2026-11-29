@@ -1,13 +1,16 @@
 import { motion } from 'framer-motion'
 import { Award, Calendar, Clock, Sparkles, ArrowUpRight } from 'lucide-react'
-import { BRAND, CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface AcademyProps {
   lang: Lang
 }
 
 export function Academy({ lang }: AcademyProps) {
-  const t = CONTENT[lang].academy
+  const { siteData } = useContent()
+  const brand = siteData.brand
+  const t = siteData.content[lang].academy
   const icons = [Calendar, Clock, Award]
 
   const enrollMessage = encodeURIComponent(
@@ -55,10 +58,10 @@ export function Academy({ lang }: AcademyProps) {
 
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {t.highlights.map((h, i) => {
-                  const Icon = icons[i]
+                  const Icon = icons[i % icons.length]
                   return (
                     <div
-                      key={h.label}
+                      key={`${h.label}-${i}`}
                       className="rounded-2xl p-3 bg-white/[0.03] border border-white/10"
                     >
                       <Icon className="w-4 h-4 text-[#FF6B00] mb-1.5" />
@@ -70,7 +73,7 @@ export function Academy({ lang }: AcademyProps) {
               </div>
 
               <a
-                href={`${BRAND.whatsappUrl}?text=${enrollMessage}`}
+                href={`${brand.whatsappUrl}?text=${enrollMessage}`}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-[#FF6B00] hover:bg-[#FF8A33] transition-all shadow-lg shadow-[#FF6B00]/25"

@@ -1,14 +1,17 @@
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { MapPin, Phone, Send, CheckCircle2, ChevronDown, Check, ArrowUpRight } from 'lucide-react'
 import { InstagramIcon } from './Icons'
-import { BRAND, CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface ContactProps {
   lang: Lang
 }
 
 export function Contact({ lang }: ContactProps) {
-  const t = CONTENT[lang].contact
+  const { siteData } = useContent()
+  const brand = siteData.brand
+  const t = siteData.content[lang].contact
   const [name, setName] = useState('')
   const [serviceIndex, setServiceIndex] = useState(0)
   const [dropdownOpen, setDropdownOpen] = useState(false)
@@ -43,7 +46,7 @@ export function Contact({ lang }: ContactProps) {
         : `Hello Moon Media,\nName: ${name || 'New Client'}\nService: ${selectedService}\nDetails: ${details || 'I would like to discuss a project.'}`
 
     window.open(
-      `${BRAND.whatsappUrl}?text=${encodeURIComponent(message)}`,
+      `${brand.whatsappUrl}?text=${encodeURIComponent(message)}`,
       '_blank',
       'noopener,noreferrer'
     )
@@ -68,7 +71,7 @@ export function Contact({ lang }: ContactProps) {
 
             <div className="space-y-4">
               <a
-                href={BRAND.mapsUrl}
+                href={brand.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#111114] border border-white/10 hover:border-[#FF6B00]/50 transition-colors group"
@@ -88,7 +91,7 @@ export function Contact({ lang }: ContactProps) {
               </a>
 
               <a
-                href={BRAND.whatsappUrl}
+                href={brand.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-[#111114] border border-white/10 hover:border-[#FF6B00]/50 transition-colors"
@@ -99,13 +102,13 @@ export function Contact({ lang }: ContactProps) {
                 <div>
                   <div className="text-xs text-zinc-400">{t.whatsappLabel}</div>
                   <div className="text-sm sm:text-base font-semibold text-white" dir="ltr">
-                    {BRAND.phoneDisplay}
+                    {brand.phoneDisplay}
                   </div>
                 </div>
               </a>
 
               <a
-                href={BRAND.instagramUrl}
+                href={brand.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-4 p-4 rounded-2xl bg-[#111114] border border-white/10 hover:border-[#FF6B00]/50 transition-colors"
@@ -116,7 +119,7 @@ export function Contact({ lang }: ContactProps) {
                 <div>
                   <div className="text-xs text-zinc-400">{t.instagramLabel}</div>
                   <div className="text-sm sm:text-base font-semibold text-white" dir="ltr">
-                    {BRAND.handle}
+                    {brand.handle}
                   </div>
                 </div>
               </a>

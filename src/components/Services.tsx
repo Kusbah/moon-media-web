@@ -6,8 +6,10 @@ import {
   TrendingUp,
   GraduationCap,
   ArrowUpRight,
+  Sparkles,
 } from 'lucide-react'
-import { CONTENT, type Lang } from '../data/content'
+import { type Lang } from '../data/content'
+import { useContent } from '../context/ContentContext'
 
 interface ServicesProps {
   lang: Lang
@@ -22,7 +24,8 @@ const ICONS = {
 } as const
 
 export function Services({ lang }: ServicesProps) {
-  const t = CONTENT[lang].services
+  const { siteData } = useContent()
+  const t = siteData.content[lang].services
 
   return (
     <section id="services" className="py-24 sm:py-32 relative">
@@ -41,7 +44,7 @@ export function Services({ lang }: ServicesProps) {
 
         <div className="grid md:grid-cols-6 gap-5">
           {t.items.map((item, idx) => {
-            const Icon = ICONS[item.id as keyof typeof ICONS]
+            const Icon = ICONS[item.id as keyof typeof ICONS] ?? Sparkles
             const colSpan =
               idx === 0
                 ? 'md:col-span-4'
