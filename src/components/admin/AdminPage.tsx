@@ -30,12 +30,14 @@ import {
   X,
   ClipboardList,
   Brain,
+  ShoppingBag,
 } from 'lucide-react'
 import { MoonLogo } from '../MoonLogo'
 import { WhatsAppAdminTab } from './WhatsAppAdminTab'
 import { RegistrationsAdminTab } from './RegistrationsAdminTab'
 import { AiTrainingTab } from './AiTrainingTab'
 import { AdminSelect } from './AdminSelect'
+import { SectionLinkInput } from './SectionLinkInput'
 import {
   useContent,
   getDefaultSiteData,
@@ -45,7 +47,7 @@ import {
   type CustomSection,
 } from '../../context/ContentContext'
 import { apiChangePasscode, apiUploadImage } from '../../lib/api'
-import type { Lang, PortfolioItem } from '../../data/content'
+import type { Lang, PortfolioItem, ProductItem } from '../../data/content'
 
 type AdminTab = string
 
@@ -261,6 +263,7 @@ export function AdminPage({
     hero: { labelEn: 'Hero Section', labelAr: 'القسم الرئيسي', icon: Sparkles },
     services: { labelEn: 'Services', labelAr: 'الخدمات', icon: Briefcase },
     portfolio: { labelEn: 'Portfolio', labelAr: 'معرض الأعمال', icon: ImageIcon },
+    products: { labelEn: 'Store / Products', labelAr: 'المتجر والمنتجات', icon: ShoppingBag },
     academy: { labelEn: 'Academy', labelAr: 'الأكاديمية والدورات', icon: GraduationCap },
     process: { labelEn: 'Process', labelAr: 'آلية العمل', icon: ListOrdered },
     contact: { labelEn: 'Contact & Footer', labelAr: 'التواصل والتذييل', icon: PhoneCall },
@@ -949,6 +952,32 @@ export function AdminPage({
                     }
                   />
                 </div>
+                <div className="sm:col-span-2">
+                  <SectionLinkInput
+                    isAr={isAr}
+                    customSections={customSections}
+                    label={isAr ? 'توجيه الزر الرئيسي (قسم أو رابط)' : 'Primary CTA Forward (Section or URL)'}
+                    value={t.hero.primaryCtaUrl ?? '#contact'}
+                    onChange={(val) =>
+                      updateLangSection('hero', { ...t.hero, primaryCtaUrl: val })
+                    }
+                    placeholder="#contact"
+                    allowEmpty={false}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <SectionLinkInput
+                    isAr={isAr}
+                    customSections={customSections}
+                    label={isAr ? 'توجيه الزر الثانوي (قسم أو رابط)' : 'Secondary CTA Forward (Section or URL)'}
+                    value={t.hero.secondaryCtaUrl ?? '#work'}
+                    onChange={(val) =>
+                      updateLangSection('hero', { ...t.hero, secondaryCtaUrl: val })
+                    }
+                    placeholder="#work"
+                    allowEmpty={false}
+                  />
+                </div>
                 <div>
                   <label className={LABEL_CLASS}>{isAr ? 'عنوان بطاقة الاستوديو' : 'Showreel Label'}</label>
                   <input
@@ -1170,6 +1199,24 @@ export function AdminPage({
                             next[idx] = { ...next[idx], description: e.target.value }
                             updateLangSection('services', { ...t.services, items: next })
                           }}
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <SectionLinkInput
+                          isAr={isAr}
+                          customSections={customSections}
+                          label={
+                            isAr
+                              ? 'توجيه عند الضغط (اختر قسماً أو ضع رابطاً)'
+                              : 'Forward on Click (Pick a Section or URL)'
+                          }
+                          value={item.linkUrl ?? '#contact'}
+                          onChange={(val) => {
+                            const next = [...t.services.items]
+                            next[idx] = { ...next[idx], linkUrl: val }
+                            updateLangSection('services', { ...t.services, items: next })
+                          }}
+                          placeholder="#work, #products, #academy, or https://..."
                         />
                       </div>
                     </div>
@@ -1436,6 +1483,301 @@ export function AdminPage({
             </section>
           )}
 
+          {/* PRODUCTS / STORE */}
+          {activeTab === 'products' && (
+            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 className="text-xl font-extrabold text-white">
+                  {isAr
+                    ? `المتجر والمنتجات (${editLang.toUpperCase()})`
+                    : `Store & Products (${editLang.toUpperCase()})`}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const newProduct: ProductItem = {
+                      id: `prod-${Date.now()}`,
+                      category: 'accessories',
+                      name: editLang === 'ar' ? 'منتج جديد' : 'New Product',
+                      description:
+                        editLang === 'ar'
+                          ? 'وصف مختصر للمنتج ومميزاته.'
+                          : 'Short description of this product.',
+                      price: 100,
+                      currency: editLang === 'ar' ? 'شيكل' : '₪',
+                      badge: editLang === 'ar' ? 'جديد' : 'New',
+                      image: '/images/hero-studio.jpg',
+                      specs: editLang === 'ar' ? 'جودة عالية • متوفر الآن' : 'High Quality • Ready Now',
+                      features: [],
+                      inStock: true,
+                    }
+                    updateLangSection('products', {
+                      ...t.products,
+                      items: [newProduct, ...(t.products.items ?? [])],
+                    })
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#FF6B00] hover:bg-[#FF8A33] cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>{isAr ? 'إضافة منتج' : 'Add Product'}</span>
+                </button>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className={LABEL_CLASS}>{isAr ? 'العنوان الفرعي الصغير' : 'Eyebrow'}</label>
+                  <input
+                    className={INPUT_CLASS}
+                    value={t.products.eyebrow}
+                    onChange={(e) =>
+                      updateLangSection('products', { ...t.products, eyebrow: e.target.value })
+                    }
+                  />
+                </div>
+                <div>
+                  <label className={LABEL_CLASS}>{isAr ? 'العنوان الرئيسي' : 'Section Title'}</label>
+                  <input
+                    className={INPUT_CLASS}
+                    value={t.products.title}
+                    onChange={(e) =>
+                      updateLangSection('products', { ...t.products, title: e.target.value })
+                    }
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className={LABEL_CLASS}>{isAr ? 'الوصف' : 'Subtitle'}</label>
+                <textarea
+                  className={TEXTAREA_CLASS}
+                  value={t.products.subtitle}
+                  onChange={(e) =>
+                    updateLangSection('products', { ...t.products, subtitle: e.target.value })
+                  }
+                />
+              </div>
+
+              <div className="space-y-4">
+                {(t.products.items ?? []).map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl bg-[#09090B] border border-white/10 p-5 space-y-4"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-12 h-12 rounded-xl object-cover border border-white/10"
+                        />
+                        <div>
+                          <div className="text-sm font-bold text-white">{item.name}</div>
+                          <div className="text-xs text-[#FF8A33]">
+                            {item.price} {item.currency}
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = t.products.items.filter((_, i) => i !== idx)
+                          updateLangSection('products', { ...t.products, items: next })
+                        }}
+                        className="p-2 rounded-xl text-zinc-400 hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
+                        title={isAr ? 'حذف المنتج' : 'Delete product'}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'اسم المنتج' : 'Product Name'}</label>
+                        <input
+                          className={INPUT_CLASS}
+                          value={item.name}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, name: e.target.value }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'التصنيف' : 'Category'}</label>
+                        <AdminSelect
+                          value={item.category}
+                          onChange={(val) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, category: val }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                          options={(t.products.categories ?? [])
+                            .filter((c) => c.id !== 'all')
+                            .map((c) => ({ value: c.id, label: c.label }))}
+                        />
+                      </div>
+
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'الشارة (اختياري)' : 'Badge (optional)'}</label>
+                        <input
+                          className={INPUT_CLASS}
+                          value={item.badge ?? ''}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, badge: e.target.value }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'السعر' : 'Price'}</label>
+                        <input
+                          type="number"
+                          className={INPUT_CLASS}
+                          value={item.price}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, price: Number(e.target.value) || 0 }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label className={LABEL_CLASS}>
+                          {isAr ? 'السعر قبل الخصم (اختياري)' : 'Original Price (optional)'}
+                        </label>
+                        <input
+                          type="number"
+                          className={INPUT_CLASS}
+                          value={item.originalPrice ?? ''}
+                          onChange={(e) => {
+                            const val = e.target.value ? Number(e.target.value) : undefined
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, originalPrice: val }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'العملة' : 'Currency'}</label>
+                        <input
+                          className={INPUT_CLASS}
+                          value={item.currency}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, currency: e.target.value }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'رابط الصورة أو رفع صورة' : 'Image URL or Upload'}</label>
+                        <div className="flex gap-2">
+                          <input
+                            className={INPUT_CLASS}
+                            value={item.image}
+                            onChange={(e) => {
+                              const next = [...t.products.items]
+                              next[idx] = { ...item, image: e.target.value }
+                              updateLangSection('products', { ...t.products, items: next })
+                            }}
+                          />
+                          <label className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 cursor-pointer shrink-0 flex items-center gap-1.5">
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>{isAr ? 'رفع' : 'Upload'}</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) =>
+                                handleImageUpload(e, (url) => {
+                                  const next = [...t.products.items]
+                                  next[idx] = { ...item, image: url }
+                                  updateLangSection('products', { ...t.products, items: next })
+                                })
+                              }
+                            />
+                          </label>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className={LABEL_CLASS}>{isAr ? 'المواصفات المختصرة' : 'Specs'}</label>
+                        <input
+                          className={INPUT_CLASS}
+                          value={item.specs}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, specs: e.target.value }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className={LABEL_CLASS}>{isAr ? 'وصف المنتج' : 'Description'}</label>
+                      <textarea
+                        className={TEXTAREA_CLASS}
+                        value={item.description}
+                        onChange={(e) => {
+                          const next = [...t.products.items]
+                          next[idx] = { ...item, description: e.target.value }
+                          updateLangSection('products', { ...t.products, items: next })
+                        }}
+                      />
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4 items-center">
+                      <div>
+                        <label className={LABEL_CLASS}>
+                          {isAr ? 'المميزات (مفصولة بفاصلة)' : 'Features (comma-separated)'}
+                        </label>
+                        <input
+                          className={INPUT_CLASS}
+                          value={(item.features ?? []).join(', ')}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = {
+                              ...item,
+                              features: e.target.value
+                                .split(',')
+                                .map((s) => s.trim())
+                                .filter(Boolean),
+                            }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                        />
+                      </div>
+
+                      <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-zinc-200 cursor-pointer pt-5">
+                        <input
+                          type="checkbox"
+                          checked={item.inStock}
+                          onChange={(e) => {
+                            const next = [...t.products.items]
+                            next[idx] = { ...item, inStock: e.target.checked }
+                            updateLangSection('products', { ...t.products, items: next })
+                          }}
+                          className="w-4 h-4 accent-[#FF6B00]"
+                        />
+                        <span>{isAr ? 'المنتج متوفر في المخزون' : 'Product In Stock'}</span>
+                      </label>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* ACADEMY */}
           {activeTab === 'academy' && (
             <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
@@ -1515,6 +1857,22 @@ export function AdminPage({
                     onChange={(e) =>
                       updateLangSection('academy', { ...t.academy, featuredDesc: e.target.value })
                     }
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <SectionLinkInput
+                    isAr={isAr}
+                    customSections={customSections}
+                    label={
+                      isAr
+                        ? 'توجيه زر التسجيل (اتركه فارغاً لفتح واتساب تلقائياً)'
+                        : 'Enroll Button Forward (leave empty for WhatsApp)'
+                    }
+                    value={t.academy.ctaUrl ?? ''}
+                    onChange={(val) =>
+                      updateLangSection('academy', { ...t.academy, ctaUrl: val })
+                    }
+                    placeholder="#contact or https://..."
                   />
                 </div>
               </div>
@@ -1610,6 +1968,18 @@ export function AdminPage({
                           next[idx] = { ...next[idx], desc: e.target.value }
                           updateLangSection('academy', { ...t.academy, otherTracks: next })
                         }}
+                      />
+                      <SectionLinkInput
+                        isAr={isAr}
+                        customSections={customSections}
+                        label={isAr ? 'توجيه عند الضغط (قسم أو رابط)' : 'Forward on Click (Section or URL)'}
+                        value={track.linkUrl ?? ''}
+                        onChange={(val) => {
+                          const next = [...t.academy.otherTracks]
+                          next[idx] = { ...next[idx], linkUrl: val }
+                          updateLangSection('academy', { ...t.academy, otherTracks: next })
+                        }}
+                        placeholder="#contact or https://..."
                       />
                     </div>
                   ))}
@@ -1714,6 +2084,18 @@ export function AdminPage({
                         next[idx] = { ...next[idx], desc: e.target.value }
                         updateLangSection('process', { ...t.process, steps: next })
                       }}
+                    />
+                    <SectionLinkInput
+                      isAr={isAr}
+                      customSections={customSections}
+                      label={isAr ? 'توجيه عند الضغط (قسم أو رابط)' : 'Forward on Click (Section or URL)'}
+                      value={step.linkUrl ?? ''}
+                      onChange={(val) => {
+                        const next = [...t.process.steps]
+                        next[idx] = { ...next[idx], linkUrl: val }
+                        updateLangSection('process', { ...t.process, steps: next })
+                      }}
+                      placeholder="#contact or https://..."
                     />
                   </div>
                 ))}
@@ -1980,17 +2362,20 @@ export function AdminPage({
                     }
                   />
                 </div>
-                <div>
-                  <label className={LABEL_CLASS}>
-                    {isAr ? 'رابط الزر (مثل #contact أو رابط واتساب)' : 'CTA Link (e.g. #contact or URL)'}
-                  </label>
-                  <input
-                    dir="ltr"
-                    className={INPUT_CLASS}
-                    value={activeCustomSection.ctaUrl}
-                    onChange={(e) =>
-                      updateCustomSection(activeCustomSection.id, { ctaUrl: e.target.value })
+                <div className="sm:col-span-2">
+                  <SectionLinkInput
+                    isAr={isAr}
+                    customSections={customSections}
+                    label={
+                      isAr
+                        ? 'توجيه الزر (اختر قسماً أو ضع رابطاً)'
+                        : 'CTA Forward (Pick a Section or URL)'
                     }
+                    value={activeCustomSection.ctaUrl}
+                    onChange={(val) =>
+                      updateCustomSection(activeCustomSection.id, { ctaUrl: val })
+                    }
+                    placeholder="#contact or https://..."
                   />
                 </div>
               </div>

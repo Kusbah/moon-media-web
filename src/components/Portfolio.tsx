@@ -82,17 +82,23 @@ export function Portfolio({ lang }: PortfolioProps) {
   }
 
   return (
-    <section id="work" className="py-24 sm:py-32 bg-[#0D0D10] border-y border-white/5">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+    <section id="work" className="py-14 sm:py-24 lg:py-32 bg-zinc-100/80 dark:bg-[#0D0D10] border-y border-zinc-200 dark:border-white/5 transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-8 mb-8 sm:mb-12"
+        >
           <div className="max-w-2xl">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00] mb-3">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#FF6B00] mb-2.5 sm:mb-3">
               {t.eyebrow}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight mb-3 sm:mb-4">
               {t.title}
             </h2>
-            <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
+            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-lg leading-relaxed">
               {t.subtitle}
             </p>
           </div>
@@ -101,13 +107,13 @@ export function Portfolio({ lang }: PortfolioProps) {
             href={brand.instagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-3 rounded-full text-sm font-semibold text-white bg-white/5 hover:bg-[#FF6B00] border border-white/10 hover:border-[#FF6B00] transition-all"
+            className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-3 rounded-full text-sm font-semibold text-zinc-900 dark:text-white bg-white dark:bg-white/5 hover:bg-[#FF6B00] hover:text-white border border-zinc-200 dark:border-white/10 hover:border-[#FF6B00] transition-all shadow-sm dark:shadow-none"
           >
             <InstagramIcon className="w-4 h-4" />
             <span>{t.viewAll}</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
-        </div>
+        </motion.div>
 
         {/* Filter pills */}
         <div className="flex flex-wrap gap-2.5 mb-10">
@@ -121,7 +127,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all cursor-pointer ${
                   active
                     ? 'bg-[#FF6B00] text-white shadow-lg shadow-[#FF6B00]/25'
-                    : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10'
+                    : 'bg-white dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/70 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10'
                 }`}
               >
                 {cat.label}
@@ -138,11 +144,12 @@ export function Portfolio({ lang }: PortfolioProps) {
                 type="button"
                 key={item.id}
                 onClick={() => openModal(item.id)}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.95, y: 18 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
+                whileHover={{ y: -6 }}
                 transition={{ duration: 0.35 }}
-                className="group text-start rounded-3xl overflow-hidden bg-[#111114] border border-white/10 hover:border-[#FF6B00]/60 transition-all flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF6B00]/60"
+                className="group text-start rounded-3xl overflow-hidden bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 hover:border-[#FF6B00]/60 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#FF6B00]/60"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <img
@@ -150,7 +157,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                     alt={item.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/15 to-transparent opacity-85" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent dark:from-[#111114] dark:via-[#111114]/15 dark:to-transparent opacity-85" />
                   <span className="absolute top-4 start-4 px-3 py-1 rounded-full text-xs font-semibold bg-black/70 backdrop-blur-md text-[#FF8A33] border border-white/10">
                     {item.tag}
                   </span>
@@ -164,14 +171,14 @@ export function Portfolio({ lang }: PortfolioProps) {
                   </div>
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col w-full">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col w-full">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#FF6B00] mb-1.5">
                     {item.client}
                   </span>
-                  <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#FF8A33] transition-colors">
+                  <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-[#FF6B00] dark:group-hover:text-[#FF8A33] transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -197,7 +204,7 @@ export function Portfolio({ lang }: PortfolioProps) {
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl rounded-3xl bg-[#111114] border border-white/15 shadow-2xl overflow-hidden my-auto"
+              className="relative w-full max-w-4xl rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/15 shadow-2xl overflow-hidden my-auto"
             >
               {/* Close button */}
               <button
@@ -211,7 +218,7 @@ export function Portfolio({ lang }: PortfolioProps) {
 
               <div className="grid lg:grid-cols-12">
                 {/* Left: Interactive Gallery */}
-                <div className="lg:col-span-7 bg-[#09090B] flex flex-col">
+                <div className="lg:col-span-7 bg-zinc-100 dark:bg-[#09090B] flex flex-col">
                   <div className="relative aspect-[4/3] w-full overflow-hidden">
                     <AnimatePresence mode="wait">
                       <motion.img
@@ -258,8 +265,8 @@ export function Portfolio({ lang }: PortfolioProps) {
                   </div>
 
                   {/* Thumbnails */}
-                  <div className="p-4 border-t border-white/10">
-                    <div className="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2.5">
+                  <div className="p-4 border-t border-zinc-200 dark:border-white/10">
+                    <div className="text-[11px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold mb-2.5">
                       {t.modal.sampleFrames} ({safeFrameIndex + 1}/{activeGallery.length})
                     </div>
                     <div className="grid grid-cols-3 gap-2.5">
@@ -271,7 +278,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                           className={`relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                             idx === safeFrameIndex
                               ? 'border-[#FF6B00] ring-2 ring-[#FF6B00]/30'
-                              : 'border-white/10 opacity-60 hover:opacity-100'
+                              : 'border-zinc-200 dark:border-white/10 opacity-70 hover:opacity-100'
                           }`}
                         >
                           <img
@@ -288,7 +295,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                 {/* Right: Case Study Info & CTAs */}
                 <div className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6">
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF6B00]/15 text-[#FF8A33] text-xs font-bold mb-3">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF6B00]/15 text-[#E05D00] dark:text-[#FF8A33] text-xs font-bold mb-3">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>{selectedItem.tag}</span>
                     </div>
@@ -296,31 +303,31 @@ export function Portfolio({ lang }: PortfolioProps) {
                     <p className="text-xs font-bold uppercase tracking-wider text-[#FF6B00] mb-1">
                       {selectedItem.client}
                     </p>
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-snug mb-3">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-zinc-950 dark:text-white leading-snug mb-3">
                       {selectedItem.title}
                     </h3>
-                    <p className="text-sm text-zinc-400 leading-relaxed mb-5">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-5">
                       {selectedItem.description}
                     </p>
 
                     <div className="mb-5">
-                      <div className="text-xs font-semibold text-zinc-300 mb-2">
+                      <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2">
                         {t.modal.specsLabel}
                       </div>
-                      <div className="px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 text-xs text-zinc-300 font-medium">
+                      <div className="px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 text-xs text-zinc-700 dark:text-zinc-300 font-medium">
                         {selectedItem.specs}
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-xs font-semibold text-zinc-300 mb-2.5">
+                      <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-2.5">
                         {t.modal.deliverablesLabel}
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {selectedItem.deliverables.map((d) => (
                           <span
                             key={d}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-200 border border-white/10"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-white/10"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5 text-[#FF6B00]" />
                             <span>{d}</span>
@@ -330,7 +337,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                     </div>
                   </div>
 
-                  <div className="space-y-2.5 pt-4 border-t border-white/10">
+                  <div className="space-y-2.5 pt-4 border-t border-zinc-200 dark:border-white/10">
                     <a
                       href={getWhatsAppSimilarUrl(selectedItem)}
                       target="_blank"
@@ -345,7 +352,7 @@ export function Portfolio({ lang }: PortfolioProps) {
                       href={selectedItem.reelUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-zinc-200 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 transition-colors"
                     >
                       <InstagramIcon className="w-4 h-4" />
                       <span>{t.modal.watchInstagram}</span>
