@@ -28,7 +28,7 @@ interface RegistrationsAdminTabProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors'
+  'w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-colors'
 
 const STATUS_META: Record<
   RegistrationStatus,
@@ -37,22 +37,22 @@ const STATUS_META: Record<
   new: {
     labelAr: 'جديد',
     labelEn: 'New',
-    cls: 'bg-[#FF6B00]/15 text-[#FF8A33] border-[#FF6B00]/30',
+    cls: 'bg-[#FF6B00]/15 text-[#E05D00] dark:text-[#FF8A33] border-[#FF6B00]/30',
   },
   contacted: {
     labelAr: 'تم التواصل',
     labelEn: 'Contacted',
-    cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
   },
   confirmed: {
     labelAr: 'مؤكد',
     labelEn: 'Confirmed',
-    cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
   },
   cancelled: {
     labelAr: 'ملغي',
     labelEn: 'Cancelled',
-    cls: 'bg-red-500/15 text-red-300 border-red-500/30',
+    cls: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
   },
 }
 
@@ -176,17 +176,17 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
   ]
 
   return (
-    <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+    <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-[#FF6B00]/15 border border-[#FF6B00]/30 text-[#FF6B00] flex items-center justify-center">
             <ClipboardList className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-xl font-extrabold text-white">
+            <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
               {isAr ? 'تسجيلات الدورات التدريبية' : 'Course Registrations'}
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
               {isAr
                 ? 'يتم حفظ أي عميل يكمل بيانات التسجيل عبر واتساب تلقائياً هنا في PostgreSQL.'
                 : 'Students who complete registration on WhatsApp are saved here automatically in PostgreSQL.'}
@@ -207,7 +207,7 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#FF6B00]" />
               <span>CSV</span>
@@ -216,7 +216,7 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
           <button
             type="button"
             onClick={load}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>{isAr ? 'تحديث' : 'Refresh'}</span>
@@ -226,7 +226,7 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
 
       {/* Manual Add Form */}
       {showAdd && (
-        <div className="p-5 rounded-2xl bg-[#09090B] border border-[#FF6B00]/30 space-y-4">
+        <div className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-[#FF6B00]/30 space-y-4">
           <div className="grid sm:grid-cols-2 gap-3">
             <input
               className={INPUT_CLASS}
@@ -258,7 +258,7 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
             <button
               type="button"
               onClick={() => setShowAdd(false)}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-zinc-300 cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-200/80 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 cursor-pointer"
             >
               {isAr ? 'إلغاء' : 'Cancel'}
             </button>
@@ -295,7 +295,7 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                 filter === st
                   ? 'bg-[#FF6B00] text-white'
-                  : 'bg-white/5 text-zinc-300 hover:bg-white/10 border border-white/10'
+                  : 'bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10'
               }`}
             >
               {label} ({count})
@@ -306,9 +306,9 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
 
       {/* Registrations List */}
       {filtered.length === 0 ? (
-        <div className="py-12 text-center rounded-2xl bg-[#09090B] border border-white/5">
-          <UserCheck className="w-8 h-8 text-zinc-600 mx-auto mb-2" />
-          <p className="text-sm text-zinc-400">
+        <div className="py-12 text-center rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/5">
+          <UserCheck className="w-8 h-8 text-zinc-400 dark:text-zinc-600 mx-auto mb-2" />
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
             {isAr
               ? 'لا توجد تسجيلات بعد. عندما يكمل عميل بياناته في واتساب لتسجيل دورة تصوير سيظهر هنا تلقائياً.'
               : 'No course registrations yet. Completed WhatsApp course registrations will appear here automatically.'}
@@ -322,22 +322,22 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
             return (
               <div
                 key={reg.id}
-                className="p-4 sm:p-5 rounded-2xl bg-[#09090B] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-4 sm:p-5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-base font-bold text-white">{reg.studentName}</span>
+                    <span className="text-base font-bold text-zinc-950 dark:text-white">{reg.studentName}</span>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${meta.cls}`}
                     >
                       {isAr ? meta.labelAr : meta.labelEn}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/5 text-zinc-400">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zinc-200/80 dark:bg-white/5 text-zinc-600 dark:text-zinc-400">
                       {reg.source === 'whatsapp' ? 'WhatsApp AI' : reg.source}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-300">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-700 dark:text-zinc-300">
                     <span className="inline-flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5 text-[#FF6B00]" />
                       <span>{reg.courseName}</span>
@@ -348,21 +348,21 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
                         target="_blank"
                         rel="noreferrer"
                         dir="ltr"
-                        className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline"
+                        className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:underline"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>+{waDigits || reg.phone}</span>
                       </a>
                     )}
                     {reg.preferredSchedule && (
-                      <span className="inline-flex items-center gap-1.5 text-zinc-400">
+                      <span className="inline-flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400">
                         <Calendar className="w-3.5 h-3.5 text-[#FF6B00]" />
                         <span>{reg.preferredSchedule}</span>
                       </span>
                     )}
                   </div>
 
-                  {reg.notes && <p className="text-xs text-zinc-400">{reg.notes}</p>}
+                  {reg.notes && <p className="text-xs text-zinc-600 dark:text-zinc-400">{reg.notes}</p>}
                   <div className="text-[11px] text-zinc-500">
                     {new Date(reg.createdAt).toLocaleString(isAr ? 'ar-PS' : 'en-US')}
                   </div>
@@ -379,7 +379,7 @@ export function RegistrationsAdminTab({ uiLang, onToast }: RegistrationsAdminTab
                   <button
                     type="button"
                     onClick={() => handleDelete(reg.id)}
-                    className="p-2 rounded-xl text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                    className="p-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                     title={isAr ? 'حذف' : 'Delete'}
                   >
                     <Trash2 className="w-4 h-4" />

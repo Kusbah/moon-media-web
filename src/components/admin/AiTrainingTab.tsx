@@ -28,9 +28,9 @@ interface AiTrainingTabProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors'
+  'w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-colors'
 const TEXTAREA_CLASS = `${INPUT_CLASS} resize-y min-h-[84px]`
-const LABEL_CLASS = 'block text-xs font-semibold text-zinc-300 mb-1.5'
+const LABEL_CLASS = 'block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5'
 
 const CATEGORY_META: Record<
   TrainingCategory,
@@ -39,27 +39,27 @@ const CATEGORY_META: Record<
   qa: {
     labelAr: 'سؤال وجواب',
     labelEn: 'Q&A',
-    cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/30',
   },
   pricing: {
     labelAr: 'أسعار وباقات',
     labelEn: 'Pricing',
-    cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
   },
   course: {
     labelAr: 'دورات',
     labelEn: 'Courses',
-    cls: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+    cls: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
   },
   offer: {
     labelAr: 'عروض',
     labelEn: 'Offers',
-    cls: 'bg-[#FF6B00]/15 text-[#FF8A33] border-[#FF6B00]/30',
+    cls: 'bg-[#FF6B00]/15 text-[#E05D00] dark:text-[#FF8A33] border-[#FF6B00]/30',
   },
   policy: {
     labelAr: 'سياسات وقواعد',
     labelEn: 'Policies',
-    cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
   },
 }
 
@@ -226,17 +226,17 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
   return (
     <div className="space-y-6">
       {/* CARD 1: ADD KNOWLEDGE TO TRAIN AI */}
-      <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-5">
+      <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[#FF6B00]/15 border border-[#FF6B00]/30 text-[#FF6B00] flex items-center justify-center">
               <Brain className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold text-white">
+              <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                 {isAr ? 'تدريب الذكاء الاصطناعي (قاعدة المعرفة)' : 'Train Your AI (Knowledge Base)'}
               </h2>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 {isAr
                   ? `أضف الأسعار، العروض، الأسئلة الشائعة، وقواعد الرد — يلتزم بها الذكاء الاصطناعي فوراً (${activeCount} معلومة مفعّلة).`
                   : `Add prices, offers, FAQs, and rules — your WhatsApp AI learns and uses them immediately (${activeCount} active).`}
@@ -247,7 +247,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
 
         {/* Quick starter templates */}
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-semibold text-zinc-400 flex items-center gap-1">
+          <span className="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5 text-[#FF6B00]" />
             <span>{isAr ? 'قوالب سريعة:' : 'Quick templates:'}</span>
           </span>
@@ -260,7 +260,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                 setQuestion(tpl.question)
                 setAnswer(tpl.answer)
               }}
-              className="px-3 py-1 rounded-full text-xs font-semibold bg-white/5 hover:bg-[#FF6B00]/20 hover:text-[#FF8A33] text-zinc-300 border border-white/10 transition-colors cursor-pointer"
+              className="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-[#FF6B00]/15 dark:hover:bg-[#FF6B00]/20 hover:text-[#E05D00] dark:hover:text-[#FF8A33] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/10 transition-colors cursor-pointer"
             >
               + {isAr ? tpl.labelAr : tpl.labelEn}
             </button>
@@ -322,9 +322,9 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
       </section>
 
       {/* CARD 2: TRAINED KNOWLEDGE LIST */}
-      <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-5">
+      <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-lg font-extrabold text-white">
+          <h3 className="text-lg font-extrabold text-zinc-950 dark:text-white">
             {isAr ? `المعلومات المدرّب عليها (${items.length})` : `Trained Knowledge (${items.length})`}
           </h3>
 
@@ -337,7 +337,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                 className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                   filterCat === cat
                     ? 'bg-[#FF6B00] text-white'
-                    : 'bg-white/5 text-zinc-400 hover:text-white border border-white/10'
+                    : 'bg-zinc-100 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white border border-zinc-200 dark:border-white/10'
                 }`}
               >
                 {cat === 'all'
@@ -357,7 +357,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
             {isAr ? 'جاري التحميل...' : 'Loading...'}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-10 text-center rounded-2xl bg-[#09090B] border border-white/5 text-xs text-zinc-500">
+          <div className="py-10 text-center rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/5 text-xs text-zinc-500">
             {isAr
               ? 'لا توجد معلومات تدريبية بعد. أضف أول سؤال وجواب أو سعر من الأعلى ليبدأ الذكاء الاصطناعي باستخدامه فوراً.'
               : 'No training items yet. Add your first Q&A, price, or offer above.'}
@@ -370,8 +370,8 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
               return (
                 <div
                   key={item.id}
-                  className={`p-4 rounded-2xl bg-[#09090B] border transition-colors ${
-                    item.enabled ? 'border-white/10' : 'border-white/5 opacity-60'
+                  className={`p-4 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border transition-colors ${
+                    item.enabled ? 'border-zinc-200 dark:border-white/10' : 'border-zinc-200/70 dark:border-white/5 opacity-60'
                   }`}
                 >
                   {isEditing ? (
@@ -409,7 +409,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                             setEditingId(null)
                             setEditDraft(null)
                           }}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs bg-white/5 text-zinc-300 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs bg-zinc-200/80 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                           <span>{isAr ? 'إلغاء' : 'Cancel'}</span>
@@ -433,9 +433,9 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                           >
                             {isAr ? meta.labelAr : meta.labelEn}
                           </span>
-                          <span className="text-sm font-bold text-white">{item.question}</span>
+                          <span className="text-sm font-bold text-zinc-950 dark:text-white">{item.question}</span>
                         </div>
-                        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed whitespace-pre-line">
+                        <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
                           {item.answer}
                         </p>
                       </div>
@@ -446,8 +446,8 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                           onClick={() => handleToggleEnabled(item)}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
                             item.enabled
-                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                              : 'bg-white/5 text-zinc-400 border-white/10'
+                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                              : 'bg-zinc-200/80 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-white/10'
                           }`}
                         >
                           {item.enabled
@@ -468,7 +468,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                               answer: item.answer,
                             })
                           }}
-                          className="p-2 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 cursor-pointer"
+                          className="p-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-200/70 dark:hover:bg-white/10 cursor-pointer"
                           title={isAr ? 'تعديل' : 'Edit'}
                         >
                           <Pencil className="w-3.5 h-3.5" />
@@ -476,7 +476,7 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
                         <button
                           type="button"
                           onClick={() => handleDelete(item.id)}
-                          className="p-2 rounded-xl text-zinc-400 hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
+                          className="p-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
                           title={isAr ? 'حذف' : 'Delete'}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -492,8 +492,8 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
       </section>
 
       {/* CARD 3: TEST WHAT AI LEARNED */}
-      <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-4">
-        <h3 className="text-lg font-extrabold text-white">
+      <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-4">
+        <h3 className="text-lg font-extrabold text-zinc-950 dark:text-white">
           {isAr ? 'اختبر ما تعلّمه الذكاء الاصطناعي' : 'Test What Your AI Learned'}
         </h3>
         <div className="flex flex-col sm:flex-row gap-2.5">
@@ -525,12 +525,12 @@ export function AiTrainingTab({ uiLang, onToast }: AiTrainingTabProps) {
           <div
             className={`p-4 rounded-2xl border text-sm whitespace-pre-wrap ${
               testReply.ok
-                ? 'bg-[#09090B] border-emerald-500/30 text-zinc-200'
-                : 'bg-red-500/10 border-red-500/30 text-red-300'
+                ? 'bg-zinc-50 dark:bg-[#09090B] border-emerald-500/30 text-zinc-800 dark:text-zinc-200'
+                : 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300'
             }`}
           >
             {testReply.ok && testReply.ms !== undefined && (
-              <div className="text-[11px] font-bold text-emerald-400 mb-1">
+              <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">
                 {isAr ? `رد الذكاء الاصطناعي (${testReply.ms}ms):` : `AI Reply (${testReply.ms}ms):`}
               </div>
             )}

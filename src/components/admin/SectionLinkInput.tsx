@@ -43,7 +43,7 @@ export function SectionLinkInput({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="flex items-center gap-1.5 text-xs font-semibold text-zinc-300">
+        <label className="flex items-center gap-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           <Link2 className="w-3.5 h-3.5 text-[#FF6B00]" />
           <span>{label}</span>
         </label>
@@ -66,7 +66,7 @@ export function SectionLinkInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder || '#products or https://...'}
-          className="w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-colors"
         />
       </div>
     </div>

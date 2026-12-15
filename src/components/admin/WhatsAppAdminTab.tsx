@@ -38,9 +38,9 @@ interface WhatsAppAdminTabProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors'
+  'w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-colors'
 const TEXTAREA_CLASS = `${INPUT_CLASS} resize-y min-h-[110px]`
-const LABEL_CLASS = 'block text-xs font-semibold text-zinc-300 mb-1.5'
+const LABEL_CLASS = 'block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5'
 
 export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
   const isAr = uiLang === 'ar'
@@ -195,22 +195,22 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
   const statusBadge = {
     connected: {
       label: isAr ? 'متصل' : 'Connected',
-      cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
       icon: Wifi,
     },
     qr: {
       label: isAr ? 'بانتظار مسح QR' : 'Scan QR Code',
-      cls: 'bg-[#FF6B00]/15 text-[#FF8A33] border-[#FF6B00]/30',
+      cls: 'bg-[#FF6B00]/15 text-[#E05D00] dark:text-[#FF8A33] border-[#FF6B00]/30',
       icon: QrCode,
     },
     connecting: {
       label: isAr ? 'جاري الاتصال...' : 'Connecting...',
-      cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
       icon: Loader2,
     },
     disconnected: {
       label: isAr ? 'غير متصل' : 'Disconnected',
-      cls: 'bg-zinc-500/15 text-zinc-400 border-white/10',
+      cls: 'bg-zinc-200/80 dark:bg-zinc-500/15 text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-white/10',
       icon: WifiOff,
     },
   }[waStatus.status]
@@ -220,11 +220,11 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
   return (
     <div className="space-y-6">
       {/* CARD 1: WHATSAPP QR LINK */}
-      <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-5">
+      <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2.5">
-              <h2 className="text-xl font-extrabold text-white">
+              <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                 {isAr ? 'ربط واتساب (QR Code)' : 'Link WhatsApp (QR Code)'}
               </h2>
               <span
@@ -238,7 +238,7 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
                 <span>{statusBadge.label}</span>
               </span>
             </div>
-            <p className="text-xs text-zinc-400 mt-1">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
               {isAr
                 ? 'امسح رمز QR من تطبيق واتساب على هاتفك (الأجهزة المرتبطة) لتفعيل الرد التلقائي بالذكاء الاصطناعي.'
                 : 'Scan the QR code from WhatsApp on your phone (Linked Devices) to connect your number.'}
@@ -274,7 +274,7 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
                   type="button"
                   disabled={connectingBtn}
                   onClick={() => handleDisconnect(false)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 cursor-pointer"
                 >
                   <Power className="w-3.5 h-3.5" />
                   <span>{isAr ? 'إيقاف مؤقت' : 'Disconnect'}</span>
@@ -283,7 +283,7 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
                   type="button"
                   disabled={connectingBtn}
                   onClick={() => handleDisconnect(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 cursor-pointer"
                 >
                   <Unplug className="w-3.5 h-3.5" />
                   <span>{isAr ? 'إلغاء ربط الجهاز' : 'Unlink Device'}</span>
@@ -294,26 +294,26 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
         </div>
 
         {waStatus.lastError && (
-          <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs text-red-300">
+          <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-red-500/10 border border-red-500/30 text-xs text-red-700 dark:text-red-300">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{waStatus.lastError}</span>
           </div>
         )}
 
         {waStatus.status === 'qr' && waStatus.qrDataUrl && (
-          <div className="flex flex-col sm:flex-row items-center gap-6 p-5 rounded-2xl bg-[#09090B] border border-[#FF6B00]/30">
-            <div className="p-3 rounded-2xl bg-white shadow-xl shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-6 p-5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-[#FF6B00]/30">
+            <div className="p-3 rounded-2xl bg-white shadow-xl border border-zinc-200 dark:border-transparent shrink-0">
               <img
                 src={waStatus.qrDataUrl}
                 alt="WhatsApp Link QR Code"
                 className="w-56 h-56 block"
               />
             </div>
-            <div className="space-y-2 text-sm text-zinc-300">
-              <h3 className="text-base font-bold text-white">
+            <div className="space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
+              <h3 className="text-base font-bold text-zinc-950 dark:text-white">
                 {isAr ? 'خطوات ربط واتساب:' : 'How to link your WhatsApp:'}
               </h3>
-              <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-400">
+              <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
                 <li>{isAr ? 'افتح تطبيق واتساب على هاتفك.' : 'Open WhatsApp on your phone.'}</li>
                 <li>
                   {isAr
@@ -332,12 +332,12 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
 
         {waStatus.status === 'connected' && (
           <div className="flex items-center gap-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
-            <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-bold text-zinc-950 dark:text-white">
                 {isAr ? 'واتساب متصل وجاهز!' : 'WhatsApp Connected & Active!'}
               </div>
-              <div className="text-xs text-emerald-200/80" dir="ltr">
+              <div className="text-xs text-emerald-700 dark:text-emerald-200/80" dir="ltr">
                 {waStatus.connectedName ? `${waStatus.connectedName} • ` : ''}
                 {waStatus.connectedPhone ? `+${waStatus.connectedPhone}` : ''}
               </div>
@@ -348,15 +348,15 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
 
       {/* CARD 2: OWN AI CONFIGURATION */}
       {config && (
-        <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-5">
+        <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <Bot className="w-5 h-5 text-[#FF6B00]" />
               <div>
-                <h2 className="text-xl font-extrabold text-white">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? 'إعدادات الذكاء الاصطناعي الخاص بك (Own AI)' : 'Your Own AI Configuration'}
                 </h2>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400">
                   {isAr
                     ? 'اربط خادم الذكاء الاصطناعي الخاص بك (Ollama, LM Studio, vLLM أو Webhook مخصص).'
                     : 'Connect your own AI server (Ollama, LM Studio, vLLM, OpenAI-compatible, or custom webhook).'}
@@ -380,12 +380,12 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
           </div>
 
           {/* Enable Toggle */}
-          <label className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#09090B] border border-white/10 cursor-pointer">
+          <label className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 cursor-pointer">
             <div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-bold text-zinc-950 dark:text-white">
                 {isAr ? 'تفعيل الرد التلقائي بالذكاء الاصطناعي' : 'Enable AI Auto-Reply on WhatsApp'}
               </div>
-              <div className="text-xs text-zinc-400">
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">
                 {isAr
                   ? 'عند التفعيل، سيقوم الذكاء الاصطناعي بالرد تلقائياً على رسائل واتساب الواردة.'
                   : 'When enabled, incoming WhatsApp messages will automatically be answered by your AI.'}
@@ -514,7 +514,7 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
             </div>
           </div>
 
-          <label className="inline-flex items-center gap-2.5 text-xs font-semibold text-zinc-300 cursor-pointer">
+          <label className="inline-flex items-center gap-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300 cursor-pointer">
             <input
               type="checkbox"
               checked={config.replyToGroups}
@@ -531,8 +531,8 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
       )}
 
       {/* CARD 3: TEST OWN AI */}
-      <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-4">
-        <h3 className="text-lg font-extrabold text-white">
+      <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-4">
+        <h3 className="text-lg font-extrabold text-zinc-950 dark:text-white">
           {isAr ? 'اختبار الذكاء الاصطناعي الخاص بك' : 'Test Your Own AI Endpoint'}
         </h3>
         <div className="flex flex-col sm:flex-row gap-2.5">
@@ -568,12 +568,12 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
           <div
             className={`p-4 rounded-2xl border text-sm whitespace-pre-wrap ${
               testResult.ok
-                ? 'bg-[#09090B] border-emerald-500/30 text-zinc-200'
-                : 'bg-red-500/10 border-red-500/30 text-red-300'
+                ? 'bg-zinc-50 dark:bg-[#09090B] border-emerald-500/30 text-zinc-800 dark:text-zinc-200'
+                : 'bg-red-500/10 border-red-500/30 text-red-700 dark:text-red-300'
             }`}
           >
             {testResult.ok && testResult.latencyMs !== undefined && (
-              <div className="text-[11px] font-bold text-emerald-400 mb-1.5">
+              <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1.5">
                 {isAr ? `رد الذكاء الاصطناعي (${testResult.latencyMs}ms):` : `AI Reply (${testResult.latencyMs}ms):`}
               </div>
             )}
@@ -583,11 +583,11 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
       </section>
 
       {/* CARD 4: RECENT LOGS */}
-      <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-4">
+      <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-[#FF6B00]" />
-            <h3 className="text-lg font-extrabold text-white">
+            <h3 className="text-lg font-extrabold text-zinc-950 dark:text-white">
               {isAr ? 'سجل ردود واتساب الأخيرة' : 'Recent WhatsApp AI Logs'}
             </h3>
           </div>
@@ -595,7 +595,7 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
             <button
               type="button"
               onClick={handleRefreshLogs}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-700 dark:text-zinc-200 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingLogs ? 'animate-spin' : ''}`} />
               <span>{isAr ? 'تحديث' : 'Refresh'}</span>
@@ -604,7 +604,7 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
               <button
                 type="button"
                 onClick={handleClearLogs}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>{isAr ? 'مسح' : 'Clear'}</span>
@@ -624,36 +624,36 @@ export function WhatsAppAdminTab({ uiLang, onToast }: WhatsAppAdminTabProps) {
             {logs.map((log) => (
               <div
                 key={log.id}
-                className="p-4 rounded-2xl bg-[#09090B] border border-white/10 space-y-2 text-xs"
+                className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-white">
+                  <span className="font-bold text-zinc-950 dark:text-white">
                     {log.senderName || log.senderJid}
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                       log.status === 'replied'
-                        ? 'bg-emerald-500/15 text-emerald-300'
+                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                         : log.status === 'error'
-                        ? 'bg-red-500/15 text-red-300'
-                        : 'bg-zinc-500/15 text-zinc-300'
+                        ? 'bg-red-500/15 text-red-700 dark:text-red-300'
+                        : 'bg-zinc-200 dark:bg-zinc-500/15 text-zinc-700 dark:text-zinc-300'
                     }`}
                   >
                     {log.status}
                   </span>
                 </div>
-                <div className="text-zinc-300">
+                <div className="text-zinc-700 dark:text-zinc-300">
                   <span className="text-zinc-500">{isAr ? 'العميل: ' : 'User: '}</span>
                   {log.incomingMessage}
                 </div>
                 {log.aiReply && (
-                  <div className="text-[#FF8A33]">
+                  <div className="text-[#E05D00] dark:text-[#FF8A33]">
                     <span className="text-zinc-500">{isAr ? 'الرد: ' : 'AI: '}</span>
                     {log.aiReply}
                   </div>
                 )}
                 {log.errorMessage && (
-                  <div className="text-red-400">{log.errorMessage}</div>
+                  <div className="text-red-600 dark:text-red-400">{log.errorMessage}</div>
                 )}
               </div>
             ))}

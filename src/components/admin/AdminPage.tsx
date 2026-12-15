@@ -31,8 +31,11 @@ import {
   ClipboardList,
   Brain,
   ShoppingBag,
+  Sun,
+  Moon,
 } from 'lucide-react'
 import { MoonLogo } from '../MoonLogo'
+import { useTheme } from '../../context/ThemeContext'
 import { WhatsAppAdminTab } from './WhatsAppAdminTab'
 import { RegistrationsAdminTab } from './RegistrationsAdminTab'
 import { AiTrainingTab } from './AiTrainingTab'
@@ -59,9 +62,9 @@ interface AdminPageProps {
 }
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#09090B] border border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors'
+  'w-full px-3.5 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 focus:border-[#FF6B00] focus:outline-none text-sm text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-colors'
 const TEXTAREA_CLASS = `${INPUT_CLASS} resize-y min-h-[84px]`
-const LABEL_CLASS = 'block text-xs font-semibold text-zinc-300 mb-1.5'
+const LABEL_CLASS = 'block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5'
 
 function cloneData(data: SiteData): SiteData {
   return JSON.parse(JSON.stringify(data)) as SiteData
@@ -75,6 +78,7 @@ export function AdminPage({
 }: AdminPageProps) {
   const { siteData, hasCustomChanges, backendConnected, saveSiteData, resetToDefaults } =
     useContent()
+  const { theme, toggleTheme } = useTheme()
   const [draft, setDraft] = useState<SiteData>(() => cloneData(siteData))
   const [editLang, setEditLang] = useState<Lang>(uiLang)
   const [activeTab, setActiveTab] = useState<AdminTab>('hero')
@@ -410,29 +414,29 @@ export function AdminPage({
   ]
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col">
+    <div className="min-h-screen bg-zinc-50 dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 flex flex-col transition-colors duration-300">
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 bg-[#0D0D10]/95 backdrop-blur-xl border-b border-white/10">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#0D0D10]/95 backdrop-blur-xl border-b border-zinc-200 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <MoonLogo size={36} className="rounded-full shadow-md shadow-[#FF6B00]/20" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm sm:text-base font-extrabold text-white">
+                <span className="text-sm sm:text-base font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? 'لوحة إدارة مون ميديا' : 'Moon Media Admin'}
                 </span>
                 <span
                   className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                     backendConnected
-                      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                      : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
+                      : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
                   }`}
                 >
                   <Database className="w-3 h-3" />
                   <span>{backendConnected ? 'PostgreSQL' : isAr ? 'غير متصل' : 'OFFLINE'}</span>
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                 {dirty
                   ? isAr
                     ? 'لديك تعديلات غير محفوظة'
@@ -450,14 +454,14 @@ export function AdminPage({
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Editing language switcher */}
-            <div className="inline-flex rounded-xl bg-white/5 border border-white/10 p-0.5">
+            <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 p-0.5">
               <button
                 type="button"
                 onClick={() => setEditLang('ar')}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   editLang === 'ar'
                     ? 'bg-[#FF6B00] text-white'
-                    : 'text-zinc-400 hover:text-white'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
                 {isAr ? 'تعديل: العربية' : 'Edit: AR'}
@@ -468,7 +472,7 @@ export function AdminPage({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                   editLang === 'en'
                     ? 'bg-[#FF6B00] text-white'
-                    : 'text-zinc-400 hover:text-white'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                 }`}
               >
                 {isAr ? 'تعديل: EN' : 'Edit: EN'}
@@ -477,8 +481,38 @@ export function AdminPage({
 
             <button
               type="button"
+              onClick={toggleTheme}
+              title={
+                theme === 'dark'
+                  ? isAr
+                    ? 'التبديل للوضع النهاري'
+                    : 'Switch to light mode'
+                  : isAr
+                    ? 'التبديل للوضع الليلي'
+                    : 'Switch to dark mode'
+              }
+              aria-label={
+                theme === 'dark'
+                  ? isAr
+                    ? 'التبديل للوضع النهاري'
+                    : 'Switch to light mode'
+                  : isAr
+                    ? 'التبديل للوضع الليلي'
+                    : 'Switch to dark mode'
+              }
+              className="p-2 rounded-xl text-zinc-700 dark:text-zinc-200 hover:text-[#FF6B00] dark:hover:text-[#FF8A33] bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-4 h-4 text-[#FF8A33]" />
+              ) : (
+                <Moon className="w-4 h-4 text-[#FF6B00]" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={onToggleUiLang}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-200 bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 cursor-pointer"
               title="Switch admin UI language"
             >
               <Globe className="w-3.5 h-3.5 text-[#FF6B00]" />
@@ -506,7 +540,7 @@ export function AdminPage({
             <button
               type="button"
               onClick={onBackToSite}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-200 bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5 text-[#FF6B00]" />
               <span>{isAr ? 'معاينة الموقع' : 'View Site'}</span>
@@ -515,7 +549,7 @@ export function AdminPage({
             <button
               type="button"
               onClick={onLogout}
-              className="p-2 rounded-xl text-zinc-400 hover:text-red-400 bg-white/5 hover:bg-red-500/10 border border-white/10 transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 bg-zinc-100 dark:bg-white/5 hover:bg-red-500/10 border border-zinc-200 dark:border-white/10 transition-colors cursor-pointer"
               title={isAr ? 'تسجيل الخروج' : 'Logout'}
             >
               <LogOut className="w-4 h-4" />
@@ -532,38 +566,38 @@ export function AdminPage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-[#111114] border border-white/15 p-6 sm:p-7 shadow-2xl space-y-5"
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/15 p-6 sm:p-7 shadow-2xl space-y-5"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div
                   className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 border ${
                     confirmDialog.tone === 'warning'
-                      ? 'bg-amber-500/15 border-amber-500/30 text-amber-400'
-                      : 'bg-red-500/15 border-red-500/30 text-red-400'
+                      ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                      : 'bg-red-500/15 border-red-500/30 text-red-600 dark:text-red-400'
                   }`}
                 >
                   <AlertTriangle className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-extrabold text-white">{confirmDialog.title}</h3>
+                <h3 className="text-lg font-extrabold text-zinc-950 dark:text-white">{confirmDialog.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setConfirmDialog(null)}
-                className="p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-sm text-zinc-300 leading-relaxed">{confirmDialog.message}</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">{confirmDialog.message}</p>
 
             <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => setConfirmDialog(null)}
-                className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-200 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-200 bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 transition-colors cursor-pointer"
               >
                 {confirmDialog.cancelLabel}
               </button>
@@ -585,7 +619,7 @@ export function AdminPage({
 
       {/* Toast */}
       {toast && (
-        <div className="fixed bottom-5 end-5 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#141418] border border-[#FF6B00]/50 text-sm font-semibold text-white shadow-2xl">
+        <div className="fixed bottom-5 end-5 z-50 flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-[#141418] border border-[#FF6B00]/50 text-sm font-semibold text-zinc-950 dark:text-white shadow-2xl">
           <CheckCircle2 className="w-4 h-4 text-[#FF6B00]" />
           <span>{toast}</span>
         </div>
@@ -596,9 +630,9 @@ export function AdminPage({
         {/* Sidebar */}
         <aside className="lg:col-span-3 lg:sticky lg:top-24 space-y-3">
           {/* Reorderable Website Sections */}
-          <div className="rounded-2xl bg-[#111114] border border-white/10 p-2.5 space-y-1.5">
+          <div className="rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-2.5 space-y-1.5">
             <div className="flex items-center justify-between px-2 pt-1 pb-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                 {isAr ? 'أقسام الموقع (اسحب للترتيب)' : 'Page Sections (Drag to Move)'}
               </span>
             </div>
@@ -640,14 +674,14 @@ export function AdminPage({
                     className={`group flex items-center gap-1 rounded-xl px-1.5 py-1 transition-all ${
                       active
                         ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/25'
-                        : 'text-zinc-300 hover:bg-white/5'
+                        : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-white/5'
                     } ${draggedSectionId === secId ? 'opacity-50' : ''} ${
                       isHidden && !active ? 'opacity-50' : ''
                     }`}
                   >
                     <span
                       className={`p-1 cursor-grab active:cursor-grabbing shrink-0 ${
-                        active ? 'text-white/75' : 'text-zinc-500 group-hover:text-zinc-300'
+                        active ? 'text-white/75' : 'text-zinc-400 dark:text-zinc-500 group-hover:text-zinc-700 dark:group-hover:text-zinc-300'
                       }`}
                       title={isAr ? 'اسحب لتغيير الترتيب' : 'Drag to reorder'}
                     >
@@ -671,7 +705,7 @@ export function AdminPage({
                         className={`p-1 rounded-lg transition-colors cursor-pointer disabled:opacity-25 ${
                           active
                             ? 'hover:bg-black/20 text-white'
-                            : 'hover:bg-white/10 text-zinc-400 hover:text-white'
+                            : 'hover:bg-zinc-200/80 dark:hover:bg-white/10 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                         }`}
                         title={isAr ? 'تحريك لأعلى' : 'Move up'}
                       >
@@ -684,7 +718,7 @@ export function AdminPage({
                         className={`p-1 rounded-lg transition-colors cursor-pointer disabled:opacity-25 ${
                           active
                             ? 'hover:bg-black/20 text-white'
-                            : 'hover:bg-white/10 text-zinc-400 hover:text-white'
+                            : 'hover:bg-zinc-200/80 dark:hover:bg-white/10 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                         }`}
                         title={isAr ? 'تحريك لأسفل' : 'Move down'}
                       >
@@ -697,8 +731,8 @@ export function AdminPage({
                           active
                             ? 'hover:bg-black/20 text-white'
                             : isHidden
-                            ? 'text-red-400 hover:bg-white/10'
-                            : 'hover:bg-white/10 text-zinc-400 hover:text-white'
+                            ? 'text-red-500 dark:text-red-400 hover:bg-zinc-200/80 dark:hover:bg-white/10'
+                            : 'hover:bg-zinc-200/80 dark:hover:bg-white/10 text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white'
                         }`}
                         title={
                           isHidden
@@ -725,7 +759,7 @@ export function AdminPage({
             <button
               type="button"
               onClick={addNewCustomSection}
-              className="w-full mt-2 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-[#FF8A33] bg-[#FF6B00]/10 hover:bg-[#FF6B00] hover:text-white border border-dashed border-[#FF6B00]/40 transition-all cursor-pointer"
+              className="w-full mt-2 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold text-[#E05D00] dark:text-[#FF8A33] bg-[#FF6B00]/10 hover:bg-[#FF6B00] hover:text-white border border-dashed border-[#FF6B00]/40 transition-all cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>{isAr ? 'إضافة قسم جديد' : 'Add New Section'}</span>
@@ -733,7 +767,7 @@ export function AdminPage({
           </div>
 
           {/* Utility Tabs */}
-          <div className="rounded-2xl bg-[#111114] border border-white/10 p-2 flex lg:flex-col gap-1 overflow-x-auto">
+          <div className="rounded-2xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-2 flex lg:flex-col gap-1 overflow-x-auto">
             {utilityNavItems.map((item) => {
               const Icon = item.icon
               const active = activeTab === item.id
@@ -745,7 +779,7 @@ export function AdminPage({
                   className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
                     active
                       ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/25'
-                      : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5'
                   }`}
                 >
                   <Icon className="w-4 h-4 shrink-0" />
@@ -760,12 +794,12 @@ export function AdminPage({
         <main className="lg:col-span-9 space-y-6">
           {/* BRAND & LINKS */}
           {activeTab === 'brand' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
               <div>
-                <h2 className="text-xl font-extrabold text-white">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? 'الهوية والروابط العامة' : 'Brand & Global Links'}
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                   {isAr
                     ? 'روابط التواصل تنطبق على كلا اللغتين، واسم العلامة يتبع لغة التعديل المختارة.'
                     : 'Social & contact URLs apply to both languages; brand name follows the selected edit language.'}
@@ -795,7 +829,7 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 grid sm:grid-cols-2 gap-4">
+              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className={LABEL_CLASS}>Instagram Handle</label>
                   <input
@@ -886,8 +920,8 @@ export function AdminPage({
 
           {/* HERO SECTION */}
           {activeTab === 'hero' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
-              <h2 className="text-xl font-extrabold text-white">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
+              <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                 {isAr ? `القسم الرئيسي (${editLang.toUpperCase()})` : `Hero Section (${editLang.toUpperCase()})`}
               </h2>
 
@@ -1001,9 +1035,9 @@ export function AdminPage({
               </div>
 
               {/* Stats */}
-              <div className="pt-4 border-t border-white/10 space-y-3">
+              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     {isAr ? 'الإحصائيات' : 'Stats Bar'}
                   </h3>
                   <button
@@ -1025,7 +1059,7 @@ export function AdminPage({
                   {t.hero.stats.map((stat, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-2xl bg-[#09090B] border border-white/10 flex items-end gap-2.5"
+                      className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 flex items-end gap-2.5"
                     >
                       <div className="w-24 shrink-0">
                         <label className={LABEL_CLASS}>{isAr ? 'الرقم' : 'Value'}</label>
@@ -1057,7 +1091,7 @@ export function AdminPage({
                           const next = t.hero.stats.filter((_, i) => i !== idx)
                           updateLangSection('hero', { ...t.hero, stats: next })
                         }}
-                        className="p-2.5 rounded-xl text-zinc-400 hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
+                        className="p-2.5 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
                         aria-label="Delete stat"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1071,9 +1105,9 @@ export function AdminPage({
 
           {/* SERVICES */}
           {activeTab === 'services' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-xl font-extrabold text-white">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? `قسم الخدمات (${editLang.toUpperCase()})` : `Services Section (${editLang.toUpperCase()})`}
                 </h2>
                 <button
@@ -1133,11 +1167,11 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-white/10">
+              <div className="space-y-4 pt-4 border-t border-zinc-200 dark:border-white/10">
                 {t.services.items.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="p-5 rounded-2xl bg-[#09090B] border border-white/10 space-y-4"
+                    className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 space-y-4"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-[#FF8A33]">
@@ -1228,9 +1262,9 @@ export function AdminPage({
 
           {/* PORTFOLIO */}
           {activeTab === 'portfolio' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-xl font-extrabold text-white">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? `معرض الأعمال (${editLang.toUpperCase()})` : `Portfolio (${editLang.toUpperCase()})`}
                 </h2>
                 <button
@@ -1299,21 +1333,21 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="space-y-5 pt-4 border-t border-white/10">
+              <div className="space-y-5 pt-4 border-t border-zinc-200 dark:border-white/10">
                 {t.portfolio.items.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="p-5 rounded-2xl bg-[#09090B] border border-white/10 space-y-4"
+                    className="p-5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 space-y-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
                         <img
                           src={item.image}
                           alt={item.title}
-                          className="w-14 h-10 rounded-lg object-cover border border-white/10"
+                          className="w-14 h-10 rounded-lg object-cover border border-zinc-200 dark:border-white/10"
                         />
                         <div>
-                          <div className="text-sm font-bold text-white">{item.title}</div>
+                          <div className="text-sm font-bold text-zinc-950 dark:text-white">{item.title}</div>
                           <div className="text-xs text-[#FF8A33]">{item.client}</div>
                         </div>
                       </div>
@@ -1413,7 +1447,7 @@ export function AdminPage({
                               updateLangSection('portfolio', { ...t.portfolio, items: next })
                             }}
                           />
-                          <label className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 cursor-pointer">
+                          <label className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer">
                             <Upload className="w-3.5 h-3.5 text-[#FF6B00]" />
                             <span>{isAr ? 'رفع' : 'Upload'}</span>
                             <input
@@ -1485,9 +1519,9 @@ export function AdminPage({
 
           {/* PRODUCTS / STORE */}
           {activeTab === 'products' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-xl font-extrabold text-white">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr
                     ? `المتجر والمنتجات (${editLang.toUpperCase()})`
                     : `Store & Products (${editLang.toUpperCase()})`}
@@ -1561,17 +1595,17 @@ export function AdminPage({
                 {(t.products.items ?? []).map((item, idx) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl bg-[#09090B] border border-white/10 p-5 space-y-4"
+                    className="rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 p-5 space-y-4"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <img
                           src={item.image}
                           alt={item.name}
-                          className="w-12 h-12 rounded-xl object-cover border border-white/10"
+                          className="w-12 h-12 rounded-xl object-cover border border-zinc-200 dark:border-white/10"
                         />
                         <div>
-                          <div className="text-sm font-bold text-white">{item.name}</div>
+                          <div className="text-sm font-bold text-zinc-950 dark:text-white">{item.name}</div>
                           <div className="text-xs text-[#FF8A33]">
                             {item.price} {item.currency}
                           </div>
@@ -1583,7 +1617,7 @@ export function AdminPage({
                           const next = t.products.items.filter((_, i) => i !== idx)
                           updateLangSection('products', { ...t.products, items: next })
                         }}
-                        className="p-2 rounded-xl text-zinc-400 hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
+                        className="p-2 rounded-xl text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
                         title={isAr ? 'حذف المنتج' : 'Delete product'}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1690,7 +1724,7 @@ export function AdminPage({
                               updateLangSection('products', { ...t.products, items: next })
                             }}
                           />
-                          <label className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 cursor-pointer shrink-0 flex items-center gap-1.5">
+                          <label className="px-3.5 py-2.5 rounded-xl bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer shrink-0 flex items-center gap-1.5">
                             <Upload className="w-3.5 h-3.5" />
                             <span>{isAr ? 'رفع' : 'Upload'}</span>
                             <input
@@ -1758,7 +1792,7 @@ export function AdminPage({
                         />
                       </div>
 
-                      <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-zinc-200 cursor-pointer pt-5">
+                      <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer pt-5">
                         <input
                           type="checkbox"
                           checked={item.inStock}
@@ -1780,8 +1814,8 @@ export function AdminPage({
 
           {/* ACADEMY */}
           {activeTab === 'academy' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
-              <h2 className="text-xl font-extrabold text-white">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
+              <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                 {isAr ? `الأكاديمية والدورات (${editLang.toUpperCase()})` : `Academy & Courses (${editLang.toUpperCase()})`}
               </h2>
 
@@ -1818,7 +1852,7 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 grid sm:grid-cols-2 gap-4">
+              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className={LABEL_CLASS}>{isAr ? 'شارة الدورة المميزة' : 'Flagship Badge'}</label>
                   <input
@@ -1877,13 +1911,13 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 space-y-3">
-                <h3 className="text-sm font-bold text-white">
+              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-3">
+                <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                   {isAr ? 'أبرز تفاصيل الدورة' : 'Course Highlights'}
                 </h3>
                 <div className="grid sm:grid-cols-3 gap-3">
                   {t.academy.highlights.map((h, idx) => (
-                    <div key={idx} className="p-3.5 rounded-2xl bg-[#09090B] border border-white/10 space-y-2">
+                    <div key={idx} className="p-3.5 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 space-y-2">
                       <input
                         className={INPUT_CLASS}
                         placeholder="Label"
@@ -1909,9 +1943,9 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 space-y-3">
+              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-zinc-950 dark:text-white">
                     {isAr ? 'المسارات الأخرى' : 'Other Tracks'}
                   </h3>
                   <button
@@ -1936,7 +1970,7 @@ export function AdminPage({
                   {t.academy.otherTracks.map((track, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-2xl bg-[#09090B] border border-white/10 space-y-2.5"
+                      className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 space-y-2.5"
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-[#FF8A33]">#{idx + 1}</span>
@@ -1946,7 +1980,7 @@ export function AdminPage({
                             const next = t.academy.otherTracks.filter((_, i) => i !== idx)
                             updateLangSection('academy', { ...t.academy, otherTracks: next })
                           }}
-                          className="text-zinc-400 hover:text-red-400 cursor-pointer"
+                          className="text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1990,9 +2024,9 @@ export function AdminPage({
 
           {/* PROCESS */}
           {activeTab === 'process' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-xl font-extrabold text-white">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? `آلية العمل (${editLang.toUpperCase()})` : `Process (${editLang.toUpperCase()})`}
                 </h2>
                 <button
@@ -2040,15 +2074,15 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+              <div className="grid sm:grid-cols-2 gap-4 pt-4 border-t border-zinc-200 dark:border-white/10">
                 {t.process.steps.map((step, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl bg-[#09090B] border border-white/10 space-y-3"
+                    className="p-4 rounded-2xl bg-zinc-50 dark:bg-[#09090B] border border-zinc-200 dark:border-white/10 space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <input
-                        className="w-16 px-2.5 py-1.5 rounded-lg bg-[#111114] border border-white/10 text-xs font-black text-[#FF8A33]"
+                        className="w-16 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 text-xs font-black text-[#E05D00] dark:text-[#FF8A33]"
                         value={step.num}
                         onChange={(e) => {
                           const next = [...t.process.steps]
@@ -2062,7 +2096,7 @@ export function AdminPage({
                           const next = t.process.steps.filter((_, i) => i !== idx)
                           updateLangSection('process', { ...t.process, steps: next })
                         }}
-                        className="text-zinc-400 hover:text-red-400 cursor-pointer"
+                        className="text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -2105,8 +2139,8 @@ export function AdminPage({
 
           {/* CONTACT & FOOTER */}
           {activeTab === 'contact' && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
-              <h2 className="text-xl font-extrabold text-white">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
+              <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                 {isAr ? `التواصل والتذييل (${editLang.toUpperCase()})` : `Contact & Footer (${editLang.toUpperCase()})`}
               </h2>
 
@@ -2188,7 +2222,7 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 grid sm:grid-cols-2 gap-4">
+              <div className="pt-4 border-t border-zinc-200 dark:border-white/10 grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className={LABEL_CLASS}>{isAr ? 'شعار التذييل' : 'Footer Tagline'}</label>
                   <input
@@ -2215,15 +2249,15 @@ export function AdminPage({
 
           {/* CUSTOM SECTION EDITOR */}
           {activeCustomSection && (
-            <section className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-6">
+            <section className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-xl font-extrabold text-white">
+                  <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                     {isAr
                       ? `تعديل القسم المخصص (${editLang.toUpperCase()})`
                       : `Edit Custom Section (${editLang.toUpperCase()})`}
                   </h2>
-                  <p className="text-xs text-zinc-400 mt-1">
+                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
                     {isAr
                       ? 'يمكنك تحريك هذا القسم لأعلى أو لأسفل أو إخفاؤه من القائمة الجانبية.'
                       : 'Reorder or hide this section anytime from the left sidebar.'}
@@ -2233,7 +2267,7 @@ export function AdminPage({
                 <button
                   type="button"
                   onClick={() => deleteCustomSection(activeCustomSection.id)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                   <span>{isAr ? 'حذف القسم' : 'Delete Section'}</span>
@@ -2326,7 +2360,7 @@ export function AdminPage({
                         updateCustomSection(activeCustomSection.id, { image: e.target.value })
                       }
                     />
-                    <label className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 cursor-pointer">
+                    <label className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer">
                       <Upload className="w-3.5 h-3.5 text-[#FF6B00]" />
                       <span>{isAr ? 'رفع' : 'Upload'}</span>
                       <input
@@ -2345,7 +2379,7 @@ export function AdminPage({
                     <img
                       src={activeCustomSection.image}
                       alt={activeCustomSection.title}
-                      className="mt-3 h-36 rounded-2xl object-cover border border-white/10"
+                      className="mt-3 h-36 rounded-2xl object-cover border border-zinc-200 dark:border-white/10"
                     />
                   )}
                 </div>
@@ -2400,11 +2434,11 @@ export function AdminPage({
           {/* SETTINGS: BACKUP & PASSCODE */}
           {activeTab === 'settings' && (
             <section className="space-y-6">
-              <div className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-4">
-                <h2 className="text-xl font-extrabold text-white">
+              <div className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-4">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? 'النسخ الاحتياطي واستعادة المحتوى' : 'Backup & Restore Content'}
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-400">
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
                   {isAr
                     ? 'يمكنك تصدير جميع تعديلاتك كملف JSON أو استيرادها لاحقاً، أو استعادة المحتوى الافتراضي.'
                     : 'Export your edits as a JSON backup file, import a previously saved backup, or reset everything to defaults.'}
@@ -2414,7 +2448,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={handleExportJson}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-white cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white cursor-pointer"
                   >
                     <Download className="w-4 h-4 text-[#FF6B00]" />
                     <span>{isAr ? 'تصدير JSON' : 'Export JSON'}</span>
@@ -2423,7 +2457,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={() => importInputRef.current?.click()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 border border-white/10 text-white cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200/80 dark:hover:bg-white/10 border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white cursor-pointer"
                   >
                     <Upload className="w-4 h-4 text-[#FF6B00]" />
                     <span>{isAr ? 'استيراد JSON' : 'Import JSON'}</span>
@@ -2439,7 +2473,7 @@ export function AdminPage({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-700 dark:text-red-300 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>{isAr ? 'استعادة الافتراضي' : 'Reset to Defaults'}</span>
@@ -2447,8 +2481,8 @@ export function AdminPage({
                 </div>
               </div>
 
-              <div className="rounded-3xl bg-[#111114] border border-white/10 p-6 sm:p-7 space-y-4">
-                <h2 className="text-xl font-extrabold text-white">
+              <div className="rounded-3xl bg-white dark:bg-[#111114] border border-zinc-200 dark:border-white/10 shadow-sm dark:shadow-none p-6 sm:p-7 space-y-4">
+                <h2 className="text-xl font-extrabold text-zinc-950 dark:text-white">
                   {isAr ? 'تغيير رمز الدخول المحلي' : 'Change Local Admin Passcode'}
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4 max-w-xl">
@@ -2476,7 +2510,7 @@ export function AdminPage({
                   </div>
                 </div>
                 {passMsg && (
-                  <p className={`text-xs font-semibold ${passMsg.ok ? 'text-emerald-400' : 'text-red-400'}`}>
+                  <p className={`text-xs font-semibold ${passMsg.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
                     {passMsg.text}
                   </p>
                 )}
