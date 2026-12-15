@@ -351,3 +351,48 @@ export async function apiDeleteTraining(id: number): Promise<void> {
   })
   if (!res.ok) throw new Error('Failed to delete training item')
 }
+
+export interface WebChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export interface RecommendedStoreProduct {
+  id: string
+  name: string
+  price: number
+  currency: string
+  specs: string
+  url: string
+}
+
+export interface WebChatResponse {
+  ok: boolean
+  reply: string
+  registered?: boolean
+  fallback?: boolean
+  recommendedProducts?: RecommendedStoreProduct[]
+  latencyMs?: number
+}
+
+export async function apiWebsiteChat(payload: {
+  message: string
+  history: WebChatMessage[]
+  lang: 'ar' | 'en'
+}): Promise<WebChatResponse> {
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  })
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}))
+    throw new Error(
+      err.message ||
+        (payload.lang === 'ar'
+          ? 'تعذر الاتصال بالمساعد الذكي حالياً، يرجى المحاولة مرة أخرى.'
+          : 'Failed to get AI response. Please try again.')
+    )
+  }
+  return res.json()
+}

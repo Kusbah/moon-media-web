@@ -30,16 +30,16 @@ export function CustomSectionBlock({ section }: CustomSectionBlockProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative rounded-3xl overflow-hidden border border-[#FF6B00]/30 bg-[#111114] p-8 sm:p-14 text-center shadow-2xl"
+            className="relative rounded-3xl overflow-hidden border border-[#FF6B00]/30 bg-white dark:bg-[#111114] p-8 sm:p-14 text-center shadow-xl dark:shadow-2xl"
           >
             {section.image && (
               <>
                 <img
                   src={section.image}
                   alt={section.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-25"
+                  className="absolute inset-0 w-full h-full object-cover opacity-15 dark:opacity-25"
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#09090B]/70 via-[#09090B]/75 to-[#09090B]/90" />
+                <div className="absolute inset-0 bg-gradient-to-b from-white/80 via-white/85 to-white/95 dark:from-[#09090B]/70 dark:via-[#09090B]/75 dark:to-[#09090B]/90" />
               </>
             )}
             <div className="relative z-10 max-w-3xl mx-auto">
@@ -48,16 +48,16 @@ export function CustomSectionBlock({ section }: CustomSectionBlockProps) {
                   {section.eyebrow}
                 </span>
               )}
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight mb-4">
                 {section.title}
               </h2>
               {section.subtitle && (
-                <p className="text-zinc-300 text-base sm:text-lg leading-relaxed mb-4">
+                <p className="text-zinc-700 dark:text-zinc-300 text-base sm:text-lg leading-relaxed mb-4">
                   {section.subtitle}
                 </p>
               )}
               {section.body && (
-                <p className="text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-8">
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-8">
                   {section.body}
                 </p>
               )}
@@ -73,7 +73,7 @@ export function CustomSectionBlock({ section }: CustomSectionBlockProps) {
     return (
       <section
         id={section.id}
-        className="py-24 sm:py-32 bg-[#0D0D10] border-y border-white/5 relative"
+        className="py-24 sm:py-32 bg-zinc-100/80 dark:bg-[#0D0D10] border-y border-zinc-200 dark:border-white/5 relative transition-colors duration-300"
       >
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <motion.div
@@ -87,16 +87,16 @@ export function CustomSectionBlock({ section }: CustomSectionBlockProps) {
                 {section.eyebrow}
               </span>
             )}
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-5">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight mb-5">
               {section.title}
             </h2>
             {section.subtitle && (
-              <p className="text-zinc-300 text-base sm:text-lg leading-relaxed mb-5">
+              <p className="text-zinc-700 dark:text-zinc-300 text-base sm:text-lg leading-relaxed mb-5">
                 {section.subtitle}
               </p>
             )}
             {section.body && (
-              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-8">
+              <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-8">
                 {section.body}
               </p>
             )}
@@ -125,16 +125,16 @@ export function CustomSectionBlock({ section }: CustomSectionBlockProps) {
                 {section.eyebrow}
               </span>
             )}
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-zinc-950 dark:text-white tracking-tight leading-tight mb-4">
               {section.title}
             </h2>
             {section.subtitle && (
-              <p className="text-zinc-300 text-base sm:text-lg leading-relaxed mb-4">
+              <p className="text-zinc-700 dark:text-zinc-300 text-base sm:text-lg leading-relaxed mb-4">
                 {section.subtitle}
               </p>
             )}
             {section.body && (
-              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-8">
+              <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-8">
                 {section.body}
               </p>
             )}
@@ -148,7 +148,7 @@ export function CustomSectionBlock({ section }: CustomSectionBlockProps) {
             transition={{ duration: 0.55 }}
             className={`lg:col-span-6 ${imageFirst ? 'lg:order-1' : 'lg:order-2'}`}
           >
-            <div className="rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#111114]">
+            <div className="rounded-3xl overflow-hidden border border-zinc-200 dark:border-white/10 shadow-xl dark:shadow-2xl bg-white dark:bg-[#111114]">
               <img
                 src={section.image}
                 alt={section.title}

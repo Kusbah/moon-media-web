@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-moon-orange: #FF6B00;
@@ -11,11 +12,43 @@
   --font-arabic: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
+:root {
+  --bg-page: #FAFAFA;
+  --text-page: #18181B;
+  --grid-line: rgba(24, 24, 27, 0.05);
+  --glow-opacity: 0.16;
+  --scrollbar-track: #F4F4F5;
+  --scrollbar-thumb: #D4D4D8;
+}
+
+html.dark {
+  --bg-page: #09090B;
+  --text-page: #F4F4F5;
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --glow-opacity: 0.22;
+  --scrollbar-track: #09090B;
+  --scrollbar-thumb: #27272A;
+}
+
 @layer base {
   html {
-    background-color: #09090B;
-    color: #F4F4F5;
+    background-color: var(--bg-page);
+    color: var(--text-page);
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  /* Make the entire site proportionally more compact and refined on phones */
+  @media (max-width: 639px) {
+    html {
+      font-size: 13.5px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    html {
+      font-size: 13px;
+    }
   }
 
   html[dir="rtl"] {
@@ -36,13 +69,17 @@
 
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
 .orange-glow {
-  background: radial-gradient(circle, rgba(255, 107, 0, 0.22) 0%, rgba(255, 107, 0, 0) 68%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 0, var(--glow-opacity)) 0%,
+    rgba(255, 107, 0, 0) 68%
+  );
 }
 
 ::-webkit-scrollbar {
@@ -50,14 +87,110 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #09090B;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: #FF6B00;
+}
+
+/* Smooth kinetic webpage scroll preview */
+@keyframes website-auto-scroll {
+  0%, 8% {
+    transform: translateY(0%);
+  }
+  48%, 58% {
+    transform: translateY(-56%);
+  }
+  92%, 100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-website-scroll {
+  animation: website-auto-scroll var(--scroll-duration, 18s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.group:hover .pause-on-hover {
+  animation-play-state: paused;
+}
+
+/* Continuous horizontal showcase marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Gentle ambient floating & glow motion */
+@keyframes float-ambient {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+.animate-float-slow {
+  animation: float-ambient 6s ease-in-out infinite;
+}
+
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: shimmer-slide 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-website-scroll,
+  .animate-marquee,
+  .animate-float-slow,
+  .btn-shimmer::after {
+    animation: none !important;
+  }
 }

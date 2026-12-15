@@ -1,11 +1,13 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
-import { BRAND, CONTENT, type Lang, type PortfolioItem } from '../data/content'
+import { BRAND, CONTENT, type Lang, type PortfolioItem, type ProductItem } from '../data/content'
 import { apiFetchContent, apiResetContent, apiSaveContent } from '../lib/api'
 
 export const DEFAULT_SECTION_ORDER = [
   'hero',
   'services',
+  'websites',
   'portfolio',
+  'products',
   'academy',
   'process',
   'contact',
@@ -46,6 +48,27 @@ export interface ServiceItem {
   description: string
   tags: string[]
   featured: boolean
+  linkUrl?: string
+}
+
+export interface WebsitePackage {
+  id: string
+  badge: string
+  title: string
+  description: string
+  features: string[]
+  featured: boolean
+  linkUrl?: string
+}
+
+export interface WebsiteSection {
+  eyebrow: string
+  title: string
+  subtitle: string
+  ctaLabel: string
+  customCta: string
+  highlights: string[]
+  packages: WebsitePackage[]
 }
 
 export interface AcademyHighlight {
@@ -56,12 +79,14 @@ export interface AcademyHighlight {
 export interface AcademyTrack {
   title: string
   desc: string
+  linkUrl?: string
 }
 
 export interface ProcessStep {
   num: string
   title: string
   desc: string
+  linkUrl?: string
 }
 
 export interface LangContent {
@@ -69,7 +94,9 @@ export interface LangContent {
   brandSub: string
   nav: {
     services: string
+    websites?: string
     work: string
+    products?: string
     academy: string
     process: string
     contact: string
@@ -81,7 +108,9 @@ export interface LangContent {
     headlineAccent: string
     subheadline: string
     primaryCta: string
+    primaryCtaUrl?: string
     secondaryCta: string
+    secondaryCtaUrl?: string
     reelLabel: string
     reelMeta: string
     stats: HeroStat[]
@@ -92,6 +121,7 @@ export interface LangContent {
     subtitle: string
     items: ServiceItem[]
   }
+  websites?: WebsiteSection
   portfolio: {
     eyebrow: string
     title: string
@@ -118,6 +148,7 @@ export interface LangContent {
     highlights: AcademyHighlight[]
     otherTracks: AcademyTrack[]
     cta: string
+    ctaUrl?: string
   }
   process: {
     eyebrow: string
@@ -142,6 +173,25 @@ export interface LangContent {
       submit: string
       note: string
     }
+  }
+  products: {
+    eyebrow: string
+    title: string
+    subtitle: string
+    searchPlaceholder: string
+    allCategoryLabel: string
+    addToCart: string
+    orderNow: string
+    viewDetails: string
+    outOfStock: string
+    inStockLabel: string
+    cartTitle: string
+    cartEmpty: string
+    cartCheckout: string
+    cartClear: string
+    totalLabel: string
+    categories: { id: string; label: string }[]
+    items: ProductItem[]
   }
   footer: {
     tagline: string
@@ -175,13 +225,32 @@ export function getDefaultSiteData(): SiteData {
 function mergeWithDefaults(parsed: Partial<SiteData> | null | undefined): SiteData {
   const defaults = getDefaultSiteData()
   if (!parsed) return defaults
+  const baseOrder =
+    Array.isArray(parsed.brand?.sectionOrder) && parsed.brand.sectionOrder.length > 0
+      ? [...parsed.brand.sectionOrder]
+      : [...DEFAULT_SECTION_ORDER]
+  if (!baseOrder.includes('websites')) {
+    const servicesIdx = baseOrder.indexOf('services')
+    if (servicesIdx >= 0) {
+      baseOrder.splice(servicesIdx + 1, 0, 'websites')
+    } else {
+      baseOrder.splice(1, 0, 'websites')
+    }
+  }
+  if (!baseOrder.includes('products')) {
+    const portfolioIdx = baseOrder.indexOf('portfolio')
+    if (portfolioIdx >= 0) {
+      baseOrder.splice(portfolioIdx + 1, 0, 'products')
+    } else {
+      const contactIdx = baseOrder.indexOf('contact')
+      if (contactIdx >= 0) baseOrder.splice(contactIdx, 0, 'products')
+      else baseOrder.push('products')
+    }
+  }
   const mergedBrand: BrandData = {
     ...defaults.brand,
     ...(parsed.brand ?? {}),
-    sectionOrder:
-      Array.isArray(parsed.brand?.sectionOrder) && parsed.brand.sectionOrder.length > 0
-        ? parsed.brand.sectionOrder
-        : [...DEFAULT_SECTION_ORDER],
+    sectionOrder: baseOrder,
     hiddenSections: Array.isArray(parsed.brand?.hiddenSections)
       ? parsed.brand.hiddenSections
       : [],
@@ -192,6 +261,26 @@ function mergeWithDefaults(parsed: Partial<SiteData> | null | undefined): SiteDa
       en: {
         ...defaults.content.en,
         ...(parsed.content?.en ?? {}),
+        nav: {
+          ...defaults.content.en.nav,
+          ...(parsed.content?.en?.nav ?? {}),
+        },
+        websites: {
+          ...defaults.content.en.websites!,
+          ...(parsed.content?.en?.websites ?? {}),
+        },
+        products: {
+          ...defaults.content.en.products,
+          ...(parsed.content?.en?.products ?? {}),
+          categories:
+            Array.isArray(parsed.content?.en?.products?.categories) &&
+            parsed.content.en.products.categories.length > 0
+              ? parsed.content.en.products.categories
+              : defaults.content.en.products.categories,
+          items: Array.isArray(parsed.content?.en?.products?.items)
+            ? parsed.content.en.products.items
+            : defaults.content.en.products.items,
+        },
         customSections: Array.isArray(parsed.content?.en?.customSections)
           ? parsed.content.en.customSections
           : [],
@@ -199,6 +288,26 @@ function mergeWithDefaults(parsed: Partial<SiteData> | null | undefined): SiteDa
       ar: {
         ...defaults.content.ar,
         ...(parsed.content?.ar ?? {}),
+        nav: {
+          ...defaults.content.ar.nav,
+          ...(parsed.content?.ar?.nav ?? {}),
+        },
+        websites: {
+          ...defaults.content.ar.websites!,
+          ...(parsed.content?.ar?.websites ?? {}),
+        },
+        products: {
+          ...defaults.content.ar.products,
+          ...(parsed.content?.ar?.products ?? {}),
+          categories:
+            Array.isArray(parsed.content?.ar?.products?.categories) &&
+            parsed.content.ar.products.categories.length > 0
+              ? parsed.content.ar.products.categories
+              : defaults.content.ar.products.categories,
+          items: Array.isArray(parsed.content?.ar?.products?.items)
+            ? parsed.content.ar.products.items
+            : defaults.content.ar.products.items,
+        },
         customSections: Array.isArray(parsed.content?.ar?.customSections)
           ? parsed.content.ar.customSections
           : [],
