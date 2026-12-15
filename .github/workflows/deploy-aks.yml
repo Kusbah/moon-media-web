@@ -1,0 +1,110 @@
+name: Build & Deploy to Azure AKS
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: 'Optional custom image tag (defaults to short commit SHA)'
+        required: false
+        type: string
+
+concurrency:
+  group: deploy-aks-web-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-check:
+    name: Typecheck & Vite Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+  deploy-aks:
+    name: Push to ACR & Deploy to AKS
+    needs: build-check
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: moon-media-web
+      K8S_NAMESPACE: ${{ vars.K8S_NAMESPACE || 'default' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required Azure secrets
+        run: |
+          missing=""
+          [ -z "${{ secrets.AZURE_CREDENTIALS }}" ] && missing="$missing AZURE_CREDENTIALS"
+          [ -z "${{ secrets.ACR_NAME }}" ] && missing="$missing ACR_NAME"
+          [ -z "${{ secrets.AKS_RESOURCE_GROUP }}" ] && missing="$missing AKS_RESOURCE_GROUP"
+          [ -z "${{ secrets.AKS_CLUSTER_NAME }}" ] && missing="$missing AKS_CLUSTER_NAME"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing required GitHub repository secrets:$missing"
+            exit 1
+          fi
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Resolve image tag & ACR login server
+        id: meta
+        run: |
+          TAG="${{ github.event.inputs.image_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="${GITHUB_SHA::7}"
+          fi
+          ACR_SERVER="$(az acr show --name "${{ secrets.ACR_NAME }}" --query loginServer -o tsv)"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "acr_server=${ACR_SERVER}" >> "$GITHUB_OUTPUT"
+          echo "image=${ACR_SERVER}/${IMAGE_NAME}:${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Azure Container Registry
+        run: az acr login --name "${{ secrets.ACR_NAME }}"
+
+      - name: Build and push Docker image to ACR
+        run: |
+          docker build \
+            -t "${{ steps.meta.outputs.image }}" \
+            -t "${{ steps.meta.outputs.acr_server }}/${IMAGE_NAME}:latest" \
+            .
+          docker push "${{ steps.meta.outputs.image }}"
+          docker push "${{ steps.meta.outputs.acr_server }}/${IMAGE_NAME}:latest"
+
+      - name: Set AKS context
+        uses: azure/aks-set-context@v4
+        with:
+          resource-group: ${{ secrets.AKS_RESOURCE_GROUP }}
+          cluster-name: ${{ secrets.AKS_CLUSTER_NAME }}
+
+      - name: Ensure namespace exists
+        run: |
+          kubectl get namespace "${K8S_NAMESPACE}" >/dev/null 2>&1 || kubectl create namespace "${K8S_NAMESPACE}"
+
+      - name: Deploy manifests to AKS
+        run: |
+          cp k8s/deployment.yaml /tmp/web-deployment.yaml
+          sed -i "s|image: moon-media-web:.*|image: ${{ steps.meta.outputs.image }}|g" /tmp/web-deployment.yaml
+          sed -i "s|imagePullPolicy: IfNotPresent|imagePullPolicy: Always|g" /tmp/web-deployment.yaml
+          kubectl apply -n "${K8S_NAMESPACE}" -f /tmp/web-deployment.yaml
+          kubectl rollout status deployment/moon-media-web -n "${K8S_NAMESPACE}" --timeout=180s
